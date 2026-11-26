@@ -25,11 +25,11 @@
   <link rel="stylesheet" href="css/components.css?v=2.0">
   <link rel="stylesheet" href="css/animations.css?v=2.0">
   <link rel="stylesheet" href="css/pages.css?v=2.0">
-  <base id="zee-base" href="https://dollyziba-web.github.io/porta/">
-  <script id="zee-base-script">
-    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-      var b = document.getElementById('zee-base');
-      if (b) b.setAttribute('href', '/');
+  <script>
+    if (window.location.hostname.includes('github.io') && window.location.pathname.startsWith('/porta')) {
+      const b = document.createElement('base');
+      b.href = '/porta/';
+      document.head.prepend(b);
     }
   </script>
   <style id="zee-inline-styles">

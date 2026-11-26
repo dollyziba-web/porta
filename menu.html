@@ -146,88 +146,126 @@
       background: rgba(196, 154, 69, 0.1);
     }
 
-    /* Menu Grid & Dish Cards */
+    /* Menu Grid & Image-First Hover Reveal Dish Cards */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
+      gap: 2.25rem;
       max-width: 1200px;
       margin: 0 auto 5rem;
       padding: 0 1.5rem;
     }
     .dish-card {
-      background: #180D08;
+      background: #100A07;
       border: 1px solid rgba(196, 154, 69, 0.28);
-      border-radius: 8px;
+      border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
       position: relative;
+      height: 420px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+      cursor: pointer;
     }
-    .dish-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
-      border-color: rgba(196, 154, 69, 0.6);
+    .dish-card:hover, .dish-card.is-active, .dish-card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
+      border-color: rgba(214, 184, 120, 0.65);
     }
     .dish-card-img-wrapper {
-      position: relative;
-      height: 220px;
-      overflow: hidden;
-      cursor: pointer;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
     }
     .dish-card-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s ease;
+      transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.5s ease;
     }
-    .dish-card:hover .dish-card-img {
-      transform: scale(1.06);
+    .dish-card:hover .dish-card-img,
+    .dish-card.is-active .dish-card-img,
+    .dish-card:focus-within .dish-card-img {
+      transform: scale(1.08);
+      filter: brightness(0.92);
     }
-    .dish-card-badges {
+
+    /* Sophisticated dark gradient overlay with backdrop blur */
+    .dish-card-overlay {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 10, 7, 0.05) 0%,
+        rgba(16, 10, 7, 0.45) 30%,
+        rgba(16, 10, 7, 0.88) 65%,
+        rgba(16, 10, 7, 0.98) 100%
+      );
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 2;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-8px);
-      transition: opacity 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.3s ease;
+      transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.45s ease;
       pointer-events: none;
-      z-index: 5;
     }
-    /* Words on the image show only when image is touched, hovered, or active */
-    .dish-card-img-wrapper:hover .dish-card-badges,
-    .dish-card-img-wrapper:active .dish-card-badges,
-    .dish-card-img-wrapper:focus .dish-card-badges,
-    .dish-card-img-wrapper.touched .dish-card-badges {
+    .dish-card:hover .dish-card-overlay,
+    .dish-card.is-active .dish-card-overlay,
+    .dish-card:focus-within .dish-card-overlay {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Content Body: Hidden in default state, smoothly reveals and rises on hover */
+    .dish-card-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.75rem 1.5rem 1.5rem;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px);
+      transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.3, 1),
+                  transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+                  visibility 0.4s ease;
+      pointer-events: none;
+    }
+    .dish-card:hover .dish-card-body,
+    .dish-card.is-active .dish-card-body,
+    .dish-card:focus-within .dish-card-body {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
+      pointer-events: auto;
     }
-    .dish-card-body {
-      padding: 1.5rem;
+
+    .dish-card-badges {
       display: flex;
-      flex-direction: column;
-      flex: 1;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
     }
     .dish-card-title-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 0.75rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
     .dish-card-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 600;
       color: #F3EBDD;
       margin: 0;
-      cursor: pointer;
+      line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
       transition: color 0.2s ease;
     }
     .dish-card-name:hover {
@@ -235,25 +273,30 @@
     }
     .dish-card-price {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: #D6B878;
       white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
     .dish-card-desc {
       font-family: 'Manrope', sans-serif;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: rgba(243, 235, 221, 0.75);
-      margin-bottom: 1.5rem;
-      flex: 1;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: rgba(243, 235, 221, 0.88);
+      margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
     .dish-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(196, 154, 69, 0.15);
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(196, 154, 69, 0.25);
     }
     .btn-customize {
       font-family: 'Montserrat', sans-serif;
@@ -406,59 +449,87 @@
   <!-- ========================================================================
        FOOTER
        ======================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-container">
-      <div class="footer-col brand-col">
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Col 1: Brand -->
         <div class="footer-brand">
-          <div class="logo-symbol">Z</div>
-          <span class="logo-title">ZEE EATERY</span>
+          <a href="index.html" class="brand-logo" aria-label="Zee Eatery Home">
+            <div class="logo-symbol">Z</div>
+            <div class="logo-text-group">
+              <span class="logo-title">ZEE EATERY</span>
+              <span class="logo-sub">ITALIA &bull; FINE DINING</span>
+            </div>
+          </a>
+          <p>
+            Italian and international fine dining in Italy. Committed to culinary excellence, graceful hospitality, and unforgettable moments around the table.
+          </p>
         </div>
-        <p class="footer-desc">
-          Italian and international fine-dining destination in Italy. Delivering culinary devotion directly to your table or doorstep.
-        </p>
+
+        <!-- Col 2: Navigation Links -->
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="menu.html" class="footer-link">Our Menu</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="services.html" class="footer-link">Our Services</a></li>
+            <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+            <li><a href="reservation.html" class="footer-link">Table Reservations</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Hours & Dining -->
+        <div>
+          <h4 class="footer-heading">Dining Hours</h4>
+          <ul class="footer-links" style="color: var(--color-muted-sand); font-size: 0.9rem;">
+            <li><strong style="color: var(--color-warm-ivory);">Monday &ndash; Friday</strong><br>12:00 PM &ndash; 3:30 PM<br>6:30 PM &ndash; 11:30 PM</li>
+            <li style="margin-top: 0.75rem;"><strong style="color: var(--color-warm-ivory);">Saturday &ndash; Sunday</strong><br>12:00 PM &ndash; Midnight</li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Location -->
+        <div>
+          <h4 class="footer-heading">Direct Contact</h4>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-champagne-gold);">Telephone</div>
+              <a href="tel:09129129572">09129129572</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-champagne-gold);">Email Enquiries</div>
+              <a href="mailto:dollyziba@gmail.com">dollyziba@gmail.com</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-champagne-gold);">Location</div>
+              <span>Italy</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="footer-col links-col">
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="menu.html">Our Menu</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col hours-col">
-        <h4 class="footer-heading">Dining & Delivery Hours</h4>
-        <div class="footer-hours">
-          <div class="hours-row"><span>Mon – Fri Lunch</span><span>12:00 PM – 3:30 PM</span></div>
-          <div class="hours-row"><span>Mon – Fri Dinner</span><span>6:30 PM – 11:30 PM</span></div>
-          <div class="hours-row"><span>Sat – Sun All Day</span><span>12:00 PM – Midnight</span></div>
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; <span class="current-year">2026</span> Zee Eatery. All rights reserved. Fine Dining Hospitality.
         </div>
-      </div>
-
-      <div class="footer-col contact-col">
-        <h4 class="footer-heading">Direct Contact</h4>
-        <div class="footer-contact-item">
-          <span>Telephone:</span>
-          <a href="tel:09129129572">09129129572</a>
+        <div class="footer-italy-badge">
+          <span>Ristorante di Lusso</span> &bull; <span>Italia</span>
         </div>
-        <div class="footer-contact-item">
-          <span>Email:</span>
-          <a href="mailto:dollyziba@gmail.com">dollyziba@gmail.com</a>
-        </div>
-        <div class="footer-contact-item">
-          <span>Location:</span>
-          <span>Italy</span>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-container">
-        <div>&copy; <span class="current-year"></span> Zee Eatery. All rights reserved.</div>
-        <div class="footer-credit">Italian & International Gastronomy</div>
       </div>
     </div>
   </footer>
@@ -534,22 +605,23 @@
           }
 
           html += `
-            <div class="dish-card">
-              <div class="dish-card-img-wrapper" onclick="handleDishImageTouch(event, '${dish.id}')">
-                <img src="${dish.image}" alt="${dish.name}" class="dish-card-img" onerror="this.src='assets/images/home-signature-pasta.jpg'">
-                <div class="dish-card-badges">${badgesHtml}</div>
+            <div class="dish-card" tabindex="0" onclick="handleCardClick(event, '${dish.id}')">
+              <div class="dish-card-img-wrapper">
+                <img src="${dish.image}" alt="${dish.name}" class="dish-card-img" loading="lazy" onerror="this.src='assets/images/home-signature-pasta.jpg'">
               </div>
+              <div class="dish-card-overlay"></div>
               <div class="dish-card-body">
+                ${badgesHtml ? `<div class="dish-card-badges">${badgesHtml}</div>` : ''}
                 <div class="dish-card-title-row">
-                  <h3 class="dish-card-name" onclick="openDishModal('${dish.id}')">${dish.name}</h3>
+                  <h3 class="dish-card-name">${dish.name}</h3>
                   <div class="dish-card-price">€${Number(dish.price).toFixed(2)}</div>
                 </div>
                 <p class="dish-card-desc">${dish.description || ''}</p>
                 <div class="dish-card-footer">
-                  <button class="btn-customize" onclick="openDishModal('${dish.id}')">
+                  <button class="btn-customize" type="button" onclick="event.stopPropagation(); openDishModal('${dish.id}')">
                     ${dish.options && dish.options.length ? 'Customize & Details' : 'Details'}
                   </button>
-                  <button class="btn-add-card" onclick="openDishModal('${dish.id}')">
+                  <button class="btn-add-card" type="button" onclick="event.stopPropagation(); openDishModal('${dish.id}')">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                     Add
                   </button>
@@ -561,14 +633,15 @@
         dishesGrid.innerHTML = html;
       }
 
-      window.handleDishImageTouch = function(event, dishId) {
-        const wrapper = event.currentTarget;
+      window.handleCardClick = function(event, dishId) {
+        const card = event.currentTarget;
         if (window.matchMedia('(hover: none)').matches) {
-          if (!wrapper.classList.contains('touched')) {
+          if (!card.classList.contains('is-active')) {
             event.preventDefault();
-            event.stopPropagation();
-            document.querySelectorAll('.dish-card-img-wrapper.touched').forEach(w => w.classList.remove('touched'));
-            wrapper.classList.add('touched');
+            document.querySelectorAll('.dish-card.is-active').forEach(c => {
+              if (c !== card) c.classList.remove('is-active');
+            });
+            card.classList.add('is-active');
             return;
           }
         }
@@ -576,8 +649,8 @@
       };
 
       document.addEventListener('touchstart', (e) => {
-        if (!e.target.closest('.dish-card-img-wrapper')) {
-          document.querySelectorAll('.dish-card-img-wrapper.touched').forEach(w => w.classList.remove('touched'));
+        if (!e.target.closest('.dish-card')) {
+          document.querySelectorAll('.dish-card.is-active').forEach(c => c.classList.remove('is-active'));
         }
       }, { passive: true });
 

@@ -516,29 +516,111 @@
   white-space: nowrap;
 }
 
-.dish-card-badges {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.3s ease;
-  pointer-events: none;
-  z-index: 5;
+/* ==========================================================================
+   IMAGE-FIRST HOVER REVEAL MENU CARDS
+   ========================================================================== */
+.dish-card {
+  background: #100A07;
+  border: 1px solid rgba(196, 154, 69, 0.28);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  height: 420px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+  cursor: pointer;
+  outline: none;
 }
 
-/* Words on images appear ONLY when touched, clicked or hovered */
-.dish-card-img-wrapper:hover .dish-card-badges,
-.dish-card-img-wrapper:active .dish-card-badges,
-.dish-card-img-wrapper:focus .dish-card-badges,
-.dish-card-img-wrapper.touched .dish-card-badges {
+.dish-card:hover,
+.dish-card.is-active,
+.dish-card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
+  border-color: rgba(214, 184, 120, 0.7);
+}
+
+.dish-card-img-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.dish-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.5s ease;
+}
+
+.dish-card:hover .dish-card-img,
+.dish-card.is-active .dish-card-img,
+.dish-card:focus-within .dish-card-img {
+  transform: scale(1.07);
+  filter: brightness(0.9);
+}
+
+.dish-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 10, 7, 0.08) 0%,
+    rgba(16, 10, 7, 0.5) 30%,
+    rgba(16, 10, 7, 0.9) 65%,
+    rgba(16, 10, 7, 0.98) 100%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.45s ease;
+  pointer-events: none;
+}
+
+.dish-card:hover .dish-card-overlay,
+.dish-card.is-active .dish-card-overlay,
+.dish-card:focus-within .dish-card-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dish-card-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.75rem 1.5rem 1.5rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(22px);
+  transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.3, 1),
+              transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+              visibility 0.4s ease;
+  pointer-events: none;
+}
+
+.dish-card:hover .dish-card-body,
+.dish-card.is-active .dish-card-body,
+.dish-card:focus-within .dish-card-body {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dish-card-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
 }
 
 .badge-tag {

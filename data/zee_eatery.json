@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0.0",
-    "lastUpdated": "2026-11-26T17:57:39.984Z"
+    "lastUpdated": "2026-11-26T18:29:41.397Z"
   },
   "roles": [
     {
@@ -68,6 +68,17 @@
       "passwordHash": "64bef5d68fa99c3295ef0d40b28a5b578bbb0178af091dbda7c4718476bde972efecb8a982c20b0f21ac2d5ff52630feefa2e0f3a61456ee15dc69cd053743f1",
       "salt": "09a462b6ba9dbb2863d3d54637a3fecb",
       "createdAt": "2026-11-26T17:57:39.922Z",
+      "addresses": []
+    },
+    {
+      "id": "usr-1795717781316-574",
+      "email": "diner_suite_1795717781292@example.it",
+      "fullName": "Alessandra Ferrari",
+      "phone": "09129129572",
+      "role": "customer",
+      "passwordHash": "9e2f77e0aaaaedd534bd8664328cacb216fd536d63a6b60be250e4b46b6ad64f439f421ad39ae489b24267f78bab09f939c2d21212e9517047fd955a5d6986ea",
+      "salt": "4e806a09cecfc2db0d61594e85e60af3",
+      "createdAt": "2026-11-26T18:29:41.316Z",
       "addresses": []
     }
   ],
@@ -926,6 +937,70 @@
   ],
   "orders": [
     {
+      "id": "ord-1795717781340",
+      "reference": "ZEE-ORD-261126-QR59VS",
+      "customerId": "usr-1795717781316-574",
+      "customerName": "Alessandra Ferrari",
+      "customerEmail": "diner_suite_1795717781292@example.it",
+      "customerPhone": "09129129572",
+      "orderType": "delivery",
+      "deliveryAddress": {
+        "street": "Piazza Navona, 4",
+        "city": "Rome",
+        "postalCode": "00186",
+        "country": "Italy"
+      },
+      "pickupTime": "",
+      "status": "preparing",
+      "paymentMethod": "card",
+      "paymentStatus": "pending",
+      "subtotal": 45.5,
+      "deliveryFee": 4.5,
+      "tax": 4.55,
+      "discount": 0,
+      "total": 54.55,
+      "specialInstructions": "Extra virgin olive oil on the side.",
+      "internalNotes": "",
+      "createdAt": "2026-11-26T18:29:41.340Z",
+      "items": [
+        {
+          "id": "ord-item-1795717781340-573",
+          "menuItemId": "dish-main-01",
+          "name": "Grilled Chicken Steak",
+          "price": 18.5,
+          "quantity": 1,
+          "options": [
+            "Wild Mushroom & Thyme Jus",
+            "Silk Potato Purée"
+          ],
+          "subtotal": 18.5
+        },
+        {
+          "id": "ord-item-1795717781340-440",
+          "menuItemId": "dish-piz-01",
+          "name": "Authentic Margherita Pizza",
+          "price": 13.5,
+          "quantity": 2,
+          "options": [
+            "Classic Neapolitan"
+          ],
+          "subtotal": 27
+        }
+      ],
+      "statusHistory": [
+        {
+          "status": "received",
+          "timestamp": "2026-11-26T18:29:41.340Z",
+          "note": "Order placed by customer"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-11-26T18:29:41.397Z",
+          "note": "Kitchen started cooking"
+        }
+      ]
+    },
+    {
       "id": "ord-1795715859935",
       "reference": "ZEE-ORD-261126-CLA98K",
       "customerId": "usr-1795715859922-1",
@@ -1142,6 +1217,22 @@
   ],
   "reservations": [
     {
+      "id": "res-1795717781370",
+      "reference": "ZEE-RES-261126-ZHFZVP",
+      "customerId": null,
+      "fullName": "Alessandra Ferrari",
+      "email": "diner_suite_1795717781292@example.it",
+      "phone": "09129129572",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "guests": 2,
+      "occasion": "Romantic Dining",
+      "specialRequests": "Candlelit salon table.",
+      "status": "pending",
+      "internalNotes": "",
+      "createdAt": "2026-11-26T18:29:41.370Z"
+    },
+    {
       "id": "res-1795715859962",
       "reference": "ZEE-RES-261126-UQHSYN",
       "customerId": null,
@@ -1191,6 +1282,13 @@
     }
   ],
   "admin_activity_logs": [
+    {
+      "id": "log-1795717781397",
+      "timestamp": "2026-11-26T18:29:41.397Z",
+      "adminEmail": "admin@zeeeatery.it",
+      "action": "ORDER_STATUS_UPDATE",
+      "details": "Order ZEE-ORD-261126-QR59VS status set to preparing"
+    },
     {
       "id": "log-1795715859984",
       "timestamp": "2026-11-26T17:57:39.984Z",
