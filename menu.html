@@ -152,8 +152,48 @@
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 2.25rem;
       max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+    }
+    .explore-more-wrapper {
+      text-align: center;
       margin: 0 auto 5rem;
       padding: 0 1.5rem;
+      position: relative;
+      z-index: 5;
+    }
+    .btn-explore-more {
+      padding: 1.1rem 2.85rem;
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      border-radius: 4px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .btn-explore-more:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(196, 154, 69, 0.45);
+    }
+    .btn-explore-more svg {
+      transition: transform 0.3s ease;
+    }
+    .btn-explore-more:hover svg {
+      transform: translateY(3px);
+    }
+    .explore-count-hint {
+      margin-top: 0.85rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: rgba(214, 184, 120, 0.75);
+      text-transform: uppercase;
     }
     .dish-card {
       background: #100A07;
@@ -446,6 +486,17 @@
     <!-- Populated dynamically via JS -->
   </div>
 
+  <!-- Explore More Menu Action -->
+  <div class="explore-more-wrapper" id="exploreMoreWrapper" style="display: none;">
+    <button type="button" class="btn btn-gold btn-lg btn-explore-more" id="btnExploreMore" onclick="expandFullMenu()">
+      <span>Explore More Menu</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+    <div class="explore-count-hint" id="exploreCountHint"></div>
+  </div>
+
   <!-- ========================================================================
        FOOTER
        ======================================================================== -->
@@ -549,6 +600,16 @@
       const catBar = document.getElementById('categoryNavBar');
       const searchInput = document.getElementById('menuSearchInput');
       const dietBar = document.getElementById('dietaryNavBar');
+      const exploreMoreWrapper = document.getElementById('exploreMoreWrapper');
+      const exploreCountHint = document.getElementById('exploreCountHint');
+
+      const INITIAL_LIMIT = 15;
+      let isExpanded = false;
+
+      window.expandFullMenu = function() {
+        isExpanded = true;
+        renderDishes();
+      };
 
       // Fetch Menu & Categories from API
       try {
@@ -586,6 +647,7 @@
         });
 
         if (filtered.length === 0) {
+          exploreMoreWrapper.style.display = 'none';
           dishesGrid.innerHTML = `
             <div class="no-results">
               <p>No culinary selections match your current search.</p>
@@ -595,8 +657,18 @@
           return;
         }
 
+        const visibleDishes = isExpanded ? filtered : filtered.slice(0, INITIAL_LIMIT);
+
+        if (!isExpanded && filtered.length > INITIAL_LIMIT) {
+          exploreMoreWrapper.style.display = 'block';
+          const remaining = filtered.length - INITIAL_LIMIT;
+          exploreCountHint.textContent = `Showing ${INITIAL_LIMIT} of ${filtered.length} Selections • Click to explore ${remaining} more`;
+        } else {
+          exploreMoreWrapper.style.display = 'none';
+        }
+
         let html = '';
-        filtered.forEach(dish => {
+        visibleDishes.forEach(dish => {
           let badgesHtml = '';
           if (dish.dietary) {
             dish.dietary.forEach(d => {
@@ -658,6 +730,7 @@
         activeCategory = 'all';
         activeDiet = 'all';
         searchQuery = '';
+        isExpanded = false;
         if (searchInput) searchInput.value = '';
         document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p.dataset.category === 'all'));
         document.querySelectorAll('.diet-pill').forEach(p => p.classList.toggle('active', p.dataset.diet === 'all'));
@@ -670,6 +743,7 @@
           document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
           e.target.classList.add('active');
           activeCategory = e.target.dataset.category;
+          isExpanded = false;
           renderDishes();
         }
       });
@@ -680,6 +754,7 @@
           document.querySelectorAll('.diet-pill').forEach(p => p.classList.remove('active'));
           e.target.classList.add('active');
           activeDiet = e.target.dataset.diet;
+          isExpanded = false;
           renderDishes();
         }
       });
@@ -687,6 +762,7 @@
       // Search input
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value.toLowerCase().trim();
+        isExpanded = false;
         renderDishes();
       });
     });

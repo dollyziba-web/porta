@@ -797,3 +797,52 @@
     max-width: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   6. EXPLORE MORE MENU BUTTON
+   -------------------------------------------------------------------------- */
+.explore-more-wrapper {
+  text-align: center;
+  margin: 0 auto 5rem;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 5;
+}
+
+.btn-explore-more {
+  padding: 1.1rem 2.85rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.btn-explore-more:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(196, 154, 69, 0.45);
+}
+
+.btn-explore-more svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-explore-more:hover svg {
+  transform: translateY(3px);
+}
+
+.explore-count-hint {
+  margin-top: 0.85rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: rgba(214, 184, 120, 0.75);
+  text-transform: uppercase;
+}
