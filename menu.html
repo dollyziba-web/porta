@@ -192,6 +192,21 @@
       display: flex;
       gap: 0.4rem;
       flex-wrap: wrap;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.3s ease;
+      pointer-events: none;
+      z-index: 5;
+    }
+    /* Words on the image show only when image is touched, hovered, or active */
+    .dish-card-img-wrapper:hover .dish-card-badges,
+    .dish-card-img-wrapper:active .dish-card-badges,
+    .dish-card-img-wrapper:focus .dish-card-badges,
+    .dish-card-img-wrapper.touched .dish-card-badges {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
     .dish-card-body {
       padding: 1.5rem;
@@ -306,7 +321,6 @@
         <a href="about.html" class="nav-link">About Us</a>
         <a href="services.html" class="nav-link">Our Services</a>
         <a href="menu.html" class="nav-link active">Our Menu</a>
-        <a href="gallery.html" class="nav-link">Gallery</a>
         <a href="contact.html" class="nav-link">Contact Us</a>
       </nav>
 
@@ -336,7 +350,6 @@
       <a href="about.html" class="mobile-nav-link">About Us</a>
       <a href="services.html" class="mobile-nav-link">Our Services</a>
       <a href="menu.html" class="mobile-nav-link active">Our Menu / Order Food</a>
-      <a href="gallery.html" class="mobile-nav-link">Gallery</a>
       <a href="contact.html" class="mobile-nav-link">Contact Us</a>
       <a href="cart.html" class="mobile-nav-link">Cart</a>
       <a href="track.html" class="mobile-nav-link">Track Order</a>
@@ -412,7 +425,7 @@
           <li><a href="menu.html">Our Menu</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
+          <li></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
@@ -522,7 +535,7 @@
 
           html += `
             <div class="dish-card">
-              <div class="dish-card-img-wrapper" onclick="openDishModal('${dish.id}')">
+              <div class="dish-card-img-wrapper" onclick="handleDishImageTouch(event, '${dish.id}')">
                 <img src="${dish.image}" alt="${dish.name}" class="dish-card-img" onerror="this.src='assets/images/home-signature-pasta.jpg'">
                 <div class="dish-card-badges">${badgesHtml}</div>
               </div>
@@ -547,6 +560,26 @@
         });
         dishesGrid.innerHTML = html;
       }
+
+      window.handleDishImageTouch = function(event, dishId) {
+        const wrapper = event.currentTarget;
+        if (window.matchMedia('(hover: none)').matches) {
+          if (!wrapper.classList.contains('touched')) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.querySelectorAll('.dish-card-img-wrapper.touched').forEach(w => w.classList.remove('touched'));
+            wrapper.classList.add('touched');
+            return;
+          }
+        }
+        openDishModal(dishId);
+      };
+
+      document.addEventListener('touchstart', (e) => {
+        if (!e.target.closest('.dish-card-img-wrapper')) {
+          document.querySelectorAll('.dish-card-img-wrapper.touched').forEach(w => w.classList.remove('touched'));
+        }
+      }, { passive: true });
 
       window.resetFilters = function() {
         activeCategory = 'all';

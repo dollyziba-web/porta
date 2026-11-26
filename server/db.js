@@ -134,1041 +134,789 @@ function getInitialData() {
       }
     ],
     menu_categories: [
-      { id: 'cat-appetizers', slug: 'appetizers', name: 'Appetizers', sortOrder: 1, isActive: true },
-      { id: 'cat-soups', slug: 'soups', name: 'Soups', sortOrder: 2, isActive: true },
-      { id: 'cat-salads', slug: 'salads', name: 'Salads', sortOrder: 3, isActive: true },
-      { id: 'cat-mains', slug: 'mains', name: 'Main Courses', sortOrder: 4, isActive: true },
-      { id: 'cat-biryani', slug: 'biryani-rice', name: 'Biryani and Rice', sortOrder: 5, isActive: true },
-      { id: 'cat-seafood', slug: 'seafood', name: 'Seafood', sortOrder: 6, isActive: true },
-      { id: 'cat-pizza', slug: 'pizza', name: 'Pizza', sortOrder: 7, isActive: true },
-      { id: 'cat-pasta', slug: 'pasta', name: 'Pasta', sortOrder: 8, isActive: true },
-      { id: 'cat-desserts', slug: 'desserts', name: 'Desserts', sortOrder: 9, isActive: true },
-      { id: 'cat-beverages', slug: 'beverages', name: 'Beverages', sortOrder: 10, isActive: true },
-      { id: 'cat-hot-bev', slug: 'hot-beverages', name: 'Hot Beverages', sortOrder: 11, isActive: true }
-    ],
-    menu_items: [
-      // 1. APPETIZERS
       {
-        id: 'dish-app-01',
-        categoryId: 'cat-appetizers',
-        name: 'Chicken Spring Rolls',
-        slug: 'chicken-spring-rolls',
-        description: 'Crisp golden artisanal rolls stuffed with tender spiced chicken, shredded garden vegetables, and served with house sweet chili dip.',
-        price: 8.50,
-        image: 'assets/images/dish-chicken-rolls.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal'],
-        allergens: ['Gluten', 'Soy'],
-        options: [
-          { name: 'Dipping Sauce', choices: ['Sweet Chili Jus', 'Spicy Garlic Aioli', 'Truffle Mayo'], default: 'Sweet Chili Jus' }
-        ]
+            "id": "cat-appetizers",
+            "slug": "appetizers",
+            "name": "Appetizers",
+            "sortOrder": 1,
+            "isActive": true
       },
       {
-        id: 'dish-app-02',
-        categoryId: 'cat-appetizers',
-        name: 'Crispy Chicken Wings',
-        slug: 'crispy-chicken-wings',
-        description: 'Double-cooked tender wings tossed in an Italian glazed herb-honey balsamic reductions with sea salt.',
-        price: 11.00,
-        image: 'assets/images/dish-crispy-chicken.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Halal'],
-        allergens: ['Gluten'],
-        options: [
-          { name: 'Spice Level', choices: ['Mild Honey Herb', 'Fiery Calabrian Chili', 'Classic Garlic Butter'], default: 'Mild Honey Herb' }
-        ]
+            "id": "cat-mains",
+            "slug": "mains",
+            "name": "Main Courses",
+            "sortOrder": 2,
+            "isActive": true
       },
       {
-        id: 'dish-app-03',
-        categoryId: 'cat-appetizers',
-        name: 'Artisanal Garlic Bread',
-        slug: 'garlic-bread',
-        description: 'Rustic sourdough baguette baked with cultured garlic butter, Italian parsley, and lightly blistered aged Parmigiano.',
-        price: 6.50,
-        image: 'assets/images/dish-truffle-fries.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy'],
-        options: [
-          { name: 'Cheese Addition', choices: ['Classic Parmigiano', 'Melted Fior di Latte (+€1.50)'], default: 'Classic Parmigiano' }
-        ]
+            "id": "cat-biryani",
+            "slug": "biryani-rice",
+            "name": "Biryani & Rice",
+            "sortOrder": 3,
+            "isActive": true
       },
       {
-        id: 'dish-app-04',
-        categoryId: 'cat-appetizers',
-        name: 'Parmesan Truffle French Fries',
-        slug: 'french-fries',
-        description: 'Hand-cut russet potatoes dusted with white truffle essence, sea salt, cracked pepper, and shaved Parmigiano-Reggiano.',
-        price: 7.00,
-        image: 'assets/images/dish-truffle-fries.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Gluten-Free Option'],
-        allergens: ['Dairy'],
-        options: []
+            "id": "cat-seafood",
+            "slug": "seafood",
+            "name": "Seafood",
+            "sortOrder": 4,
+            "isActive": true
       },
       {
-        id: 'dish-app-05',
-        categoryId: 'cat-appetizers',
-        name: 'Gourmet Nachos with Fresh Salsa',
-        slug: 'nachos-with-salsa',
-        description: 'Warm artisanal tortilla crisps layered with roasted tomato salsa fresca, melted aged fontina, and guacamole.',
-        price: 9.50,
-        image: 'assets/images/dish-margherita-pizza.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Dairy'],
-        options: []
+            "id": "cat-pizza",
+            "slug": "pizza",
+            "name": "Pizza",
+            "sortOrder": 5,
+            "isActive": true
       },
       {
-        id: 'dish-app-06',
-        categoryId: 'cat-appetizers',
-        name: 'BBQ Chicken Skewers',
-        slug: 'bbq-chicken-skewers',
-        description: 'Charcoal-grilled chicken skewers marinated in smoked rosemary, sweet paprika, and wild clover honey.',
-        price: 12.00,
-        image: 'assets/images/dish-bbq-chicken.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Halal', 'Gluten-Free'],
-        allergens: [],
-        options: [
-          { name: 'Serving Style', choices: ['Glazed Rosemary Honey', 'Zesty Citrus Pepper'], default: 'Glazed Rosemary Honey' }
-        ]
+            "id": "cat-pasta",
+            "slug": "pasta",
+            "name": "Pasta",
+            "sortOrder": 6,
+            "isActive": true
       },
       {
-        id: 'dish-app-07',
-        categoryId: 'cat-appetizers',
-        name: 'Crispy Mozzarella Sticks',
-        slug: 'mozzarella-sticks',
-        description: 'Molten Italian fior di latte encased in herb breadcrumbs, fried crisp and accompanied by San Marzano marinara dip.',
-        price: 9.00,
-        image: 'assets/images/dish-chicken-momos.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
+            "id": "cat-desserts",
+            "slug": "desserts",
+            "name": "Desserts",
+            "sortOrder": 7,
+            "isActive": true
       },
       {
-        id: 'dish-app-08',
-        categoryId: 'cat-appetizers',
-        name: 'Chicken Popcorn Bites',
-        slug: 'chicken-popcorn',
-        description: 'Bite-sized chicken breast infused with buttermilk, sea salt and smoked paprika, fried golden and accompanied by house dip.',
-        price: 8.50,
-        image: 'assets/images/dish-crispy-chicken.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
+            "id": "cat-beverages",
+            "slug": "beverages",
+            "name": "Beverages & Mocktails",
+            "sortOrder": 8,
+            "isActive": true
       },
-
-      // 2. SOUPS
       {
-        id: 'dish-soup-01',
-        categoryId: 'cat-soups',
-        name: 'Thai Lemongrass Clear Soup',
-        slug: 'thai-clear-soup',
-        description: 'Fragrant aromatic broth steeped with lemongrass, kaffir lime, galangal, straw mushrooms, and tender chicken strips.',
-        price: 9.00,
-        image: 'assets/images/dish-blue-lagoon.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Gluten-Free', 'Halal'],
-        allergens: [],
-        options: []
-      },
-      {
-        id: 'dish-soup-02',
-        categoryId: 'cat-soups',
-        name: 'Hot and Sour Broth',
-        slug: 'hot-and-sour-soup',
-        description: 'Robust velvet soup with shredded chicken, wood ear mushrooms, fresh bamboo shoots, and aged chili vinegar.',
-        price: 8.50,
-        image: 'assets/images/dish-penne-arrabbiata.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal'],
-        allergens: ['Egg', 'Soy'],
-        options: []
-      },
-      {
-        id: 'dish-soup-03',
-        categoryId: 'cat-soups',
-        name: 'Velvety Cream of Wild Mushroom',
-        slug: 'cream-of-mushroom',
-        description: 'Simmered porcini and cremini mushrooms blended with double cream, fresh thyme, and white truffle drizzle.',
-        price: 10.00,
-        image: 'assets/images/dish-pesto-gnocchi.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegetarian'],
-        allergens: ['Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-soup-04',
-        categoryId: 'cat-soups',
-        name: 'Sweet Corn & Chicken Soup',
-        slug: 'chicken-corn-soup',
-        description: 'Silken chicken broth enriched with sweet summer corn kernels, egg ribbons, and cracked white pepper.',
-        price: 8.50,
-        image: 'assets/images/dish-chicken-sandwich.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal'],
-        allergens: ['Egg'],
-        options: []
-      },
-      {
-        id: 'dish-soup-05',
-        categoryId: 'cat-soups',
-        name: 'San Marzano Tomato & Basil Bisque',
-        slug: 'tomato-soup',
-        description: 'Sun-ripened Italian plum tomatoes slow-roasted with garlic, basil oil, and served with a miniature cheese toast.',
-        price: 8.00,
-        image: 'assets/images/dish-margherita-pizza.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Dairy', 'Gluten'],
-        options: []
-      },
-
-      // 3. SALADS
-      {
-        id: 'dish-sal-01',
-        categoryId: 'cat-salads',
-        name: 'Classic Roman Caesar Salad',
-        slug: 'caesar-salad',
-        description: 'Crisp Romaine hearts tossed in house anchovy-parmesan emulsion, garlic croutons, and shavings of 24-month Parmigiano.',
-        price: 11.50,
-        image: 'assets/images/home-signature-pasta.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: [],
-        allergens: ['Gluten', 'Dairy', 'Fish', 'Egg'],
-        options: [
-          { name: 'Protein Topping', choices: ['No Added Protein', 'Grilled Chicken (+€4.00)', 'Garlic Prawns (+€6.00)'], default: 'No Added Protein' }
-        ]
-      },
-      {
-        id: 'dish-sal-02',
-        categoryId: 'cat-salads',
-        name: 'Mediterranean Greek Salad',
-        slug: 'greek-salad',
-        description: 'Vine tomatoes, Persian cucumbers, Kalamata olives, red onion rings, and barrel-aged Greek feta in extra virgin olive oil.',
-        price: 10.50,
-        image: 'assets/images/dish-pesto-gnocchi.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-sal-03',
-        categoryId: 'cat-salads',
-        name: 'Grilled Herb Chicken Salad',
-        slug: 'chicken-salad',
-        description: 'Tender grilled breast with baby greens, sun-dried tomatoes, roasted pine nuts, and white balsamic vinaigrette.',
-        price: 13.00,
-        image: 'assets/images/dish-chicken-sandwich.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal', 'Gluten-Free'],
-        allergens: ['Tree Nuts'],
-        options: []
-      },
-      {
-        id: 'dish-sal-04',
-        categoryId: 'cat-salads',
-        name: 'Mediterranean Seared Tuna Salad',
-        slug: 'tuna-salad',
-        description: 'Pan-seared yellowfin tuna fillet over peppery arugula, baby potatoes, green beans, soft quail egg, and lemon caper vinaigrette.',
-        price: 15.50,
-        image: 'assets/images/dish-seafood-pasta.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Gluten-Free'],
-        allergens: ['Fish', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-sal-05',
-        categoryId: 'cat-salads',
-        name: 'Fresh Tuscan Garden Salad',
-        slug: 'fresh-garden-salad',
-        description: 'Hand-picked organic baby lettuces, shaved radishes, heirloom cherry tomatoes, fennel, and aged Chianti vinegar.',
-        price: 8.50,
-        image: 'assets/images/dish-virgin-mojito.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-      {
-        id: 'dish-sal-06',
-        categoryId: 'cat-salads',
-        name: 'Seasonal Exotic Fruit Salad',
-        slug: 'fruit-salad',
-        description: 'Medley of fresh berries, Sicilian blood orange, kiwi, and sweet melon drizzled with wild mint syrup.',
-        price: 8.00,
-        image: 'assets/images/dish-fresh-juices.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-
-      // 4. MAIN COURSES
-      {
-        id: 'dish-main-01',
-        categoryId: 'cat-mains',
-        name: 'Grilled Chicken Steak',
-        slug: 'grilled-chicken-steak',
-        description: 'Charcoal-grilled poultry accompanied by charred seasonal greens, silk potato purée, and an aromatic herb roasting jus.',
-        price: 18.50,
-        image: 'assets/images/home-signature-steak.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special', 'Halal', 'Gluten-Free Option'],
-        allergens: ['Dairy'],
-        options: [
-          { name: 'Sauce Choice', choices: ['Wild Mushroom & Thyme Jus', 'Black Peppercorn Cognac', 'Garlic Herb Butter'], default: 'Wild Mushroom & Thyme Jus' },
-          { name: 'Side Dish', choices: ['Silk Potato Purée', 'Rosemary Roasted Potatoes', 'Charred Seasonal Greens'], default: 'Silk Potato Purée' }
-        ]
-      },
-      {
-        id: 'dish-main-02',
-        categoryId: 'cat-mains',
-        name: 'Prime Grilled Beef Tenderloin',
-        slug: 'beef-steak',
-        description: 'Hand-selected aged tenderloin cut seared to perfection over hot coals, roasted bone marrow jus, and caramelized shallots.',
-        price: 28.00,
-        image: 'assets/images/dish-beef-tenderloin.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: [
-          { name: 'Doneness', choices: ['Rare', 'Medium-Rare', 'Medium', 'Medium-Well', 'Well-Done'], default: 'Medium-Rare' },
-          { name: 'Sauce', choices: ['Truffle Jus', 'Green Peppercorn Sauce', 'Garlic Herb Compound Butter'], default: 'Truffle Jus' }
-        ]
-      },
-      {
-        id: 'dish-main-03',
-        categoryId: 'cat-mains',
-        name: 'Wood-Smoked BBQ Glazed Chicken',
-        slug: 'bbq-chicken',
-        description: 'Half farm chicken slow-smoked over applewood embers and basted with an artisanal honey-balsamic barbecue glaze.',
-        price: 19.00,
-        image: 'assets/images/dish-bbq-chicken.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-      {
-        id: 'dish-main-04',
-        categoryId: 'cat-mains',
-        name: 'Crispy Fried Chicken Parmigiana',
-        slug: 'crispy-fried-chicken',
-        description: 'Panko-crusted chicken escalope topped with San Marzano pomodoro, bubbling mozzarella di bufala, and basil oil.',
-        price: 17.50,
-        image: 'assets/images/dish-crispy-chicken.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-main-05',
-        categoryId: 'cat-mains',
-        name: 'Chicken Alfredo Fettuccine',
-        slug: 'chicken-alfredo-pasta',
-        description: 'Handcrafted egg fettuccine enrobed in double cultured butter, 24-month aged Parmigiano-Reggiano, and pan-seared chicken supreme.',
-        price: 18.00,
-        image: 'assets/images/home-signature-pasta.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Halal'],
-        allergens: ['Gluten', 'Dairy', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-main-06',
-        categoryId: 'cat-mains',
-        name: 'Classic Baked Beef Lasagna',
-        slug: 'beef-lasagna',
-        description: 'Layer upon layer of fresh pasta sheets, slow-simmered Bolognese ragù, silky béchamel sauce, and golden grated Parmesan.',
-        price: 17.00,
-        image: 'assets/images/dish-beef-lasagna.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special'],
-        allergens: ['Gluten', 'Dairy', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-main-07',
-        categoryId: 'cat-mains',
-        name: 'Gourmet Crispy Fish & Chips',
-        slug: 'fish-and-chips',
-        description: 'Fresh cod fillet in light sparkling batter, served with minted pea purée, tartar sauce, and thick triple-cooked chips.',
-        price: 18.50,
-        image: 'assets/images/home-gallery-seabass.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: [],
-        allergens: ['Fish', 'Gluten'],
-        options: []
-      },
-      {
-        id: 'dish-main-08',
-        categoryId: 'cat-mains',
-        name: 'Rosemary Garlic Lamb Chops',
-        slug: 'lamb-chops',
-        description: 'Tender Australian lamb chops grilled over open wood fire, served with charred broccolini and Chianti demi-glace.',
-        price: 29.50,
-        image: 'assets/images/dish-lamb-chops.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special', 'Halal', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: [
-          { name: 'Doneness', choices: ['Medium-Rare', 'Medium', 'Medium-Well'], default: 'Medium-Rare' }
-        ]
-      },
-
-      // 5. BIRYANI AND RICE
-      {
-        id: 'dish-rice-01',
-        categoryId: 'cat-biryani',
-        name: 'Royal Fragrant Chicken Biryani',
-        slug: 'chicken-biryani',
-        description: 'Slow-dum cooked aged basmati rice layered with saffron, star anise, caramelised onions, and tender marinated chicken pieces.',
-        price: 16.50,
-        image: 'assets/images/dish-chicken-biryani.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Halal', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: [
-          { name: 'Spice Level', choices: ['Mild Aromatic', 'Classic Medium', 'Spicy Royal'], default: 'Classic Medium' },
-          { name: 'Accompaniment', choices: ['Cucumber Mint Raita', 'Spiced Gravy Jus'], default: 'Cucumber Mint Raita' }
-        ]
-      },
-      {
-        id: 'dish-rice-02',
-        categoryId: 'cat-biryani',
-        name: 'Traditional Awadhi Mutton Biryani',
-        slug: 'mutton-biryani',
-        description: 'Succulent prime bone-in mutton simmered in rich whole spices, sealed in a handi with basmati rice and Kashmiri saffron.',
-        price: 19.50,
-        image: 'assets/images/dish-mutton-biryani.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special', 'Halal', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: [
-          { name: 'Accompaniment', choices: ['Cucumber Mint Raita', 'Mirchi Ka Salan Gravy'], default: 'Cucumber Mint Raita' }
-        ]
-      },
-      {
-        id: 'dish-rice-03',
-        categoryId: 'cat-biryani',
-        name: 'Heritage Spiced Beef Tehari',
-        slug: 'beef-tehari',
-        description: 'Fragrant mustard-infused rice cooked with tender cubed beef, baby green chilies, and whole cardamom pods.',
-        price: 18.00,
-        image: 'assets/images/dish-mutton-biryani.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal', 'Gluten-Free'],
-        allergens: ['Mustard'],
-        options: []
-      },
-      {
-        id: 'dish-rice-04',
-        categoryId: 'cat-biryani',
-        name: 'Wok Chicken Fried Rice',
-        slug: 'chicken-fried-rice',
-        description: 'High-heat wok tossed jasmine rice with shredded chicken, spring scallions, scrambled egg, and sesame soy reduction.',
-        price: 13.50,
-        image: 'assets/images/dish-chicken-chowmein.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal'],
-        allergens: ['Egg', 'Soy', 'Sesame'],
-        options: []
-      },
-      {
-        id: 'dish-rice-05',
-        categoryId: 'cat-biryani',
-        name: 'Special Mixed Seafood Fried Rice',
-        slug: 'mixed-fried-rice',
-        description: 'Jasmine rice wok-fried with baby tiger prawns, calamari rings, egg ribbons, and crisp oriental vegetables.',
-        price: 16.00,
-        image: 'assets/images/dish-seafood-pasta.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: [],
-        allergens: ['Shellfish', 'Egg', 'Soy'],
-        options: []
-      },
-      {
-        id: 'dish-rice-06',
-        categoryId: 'cat-biryani',
-        name: 'Steamed Saffron Basmati Rice',
-        slug: 'plain-rice',
-        description: 'Extra-long grain basmati rice gently steamed with ghee and fragrant saffron strands.',
-        price: 5.50,
-        image: 'assets/images/dish-chicken-biryani.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: []
-      },
-
-      // 6. SEAFOOD
-      {
-        id: 'dish-sea-01',
-        categoryId: 'cat-seafood',
-        name: 'Jumbo Grilled Mediterranean Prawns',
-        slug: 'grilled-prawns',
-        description: 'Charcoal-grilled king prawns brushed with extra virgin olive oil, garlic confit, Meyer lemon, and fresh sea salt.',
-        price: 24.50,
-        image: 'assets/images/dish-grilled-prawns.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special', 'Gluten-Free'],
-        allergens: ['Shellfish'],
-        options: []
-      },
-      {
-        id: 'dish-sea-02',
-        categoryId: 'cat-seafood',
-        name: 'Butter Garlic Tiger Prawns',
-        slug: 'butter-garlic-prawns',
-        description: 'Pan-seared jumbo prawns poached in emulsion of cultured French butter, crushed roasted garlic, and chopped parsley.',
-        price: 23.00,
-        image: 'assets/images/dish-garlic-prawns.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Gluten-Free'],
-        allergens: ['Shellfish', 'Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-sea-03',
-        categoryId: 'cat-seafood',
-        name: 'Spicy Calabrian Chili Prawns',
-        slug: 'chilli-prawns',
-        description: 'Wok-tossed prawns glazed in fiery Calabrian chili oil, scallions, blistered sweet peppers, and toasted garlic chips.',
-        price: 22.50,
-        image: 'assets/images/dish-grilled-prawns.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Gluten-Free'],
-        allergens: ['Shellfish'],
-        options: []
-      },
-      {
-        id: 'dish-sea-04',
-        categoryId: 'cat-seafood',
-        name: 'Pan-Seared Chilean Sea Bass',
-        slug: 'grilled-fish',
-        description: 'Crisp-skinned Chilean sea bass rested over saffron fennel risotto, accompanied by a light lemon thyme reduction.',
-        price: 32.00,
-        image: 'assets/images/home-gallery-seabass.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special', 'Gluten-Free'],
-        allergens: ['Fish', 'Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-sea-05',
-        categoryId: 'cat-seafood',
-        name: 'Coastal Mediterranean Fish Curry',
-        slug: 'fish-curry',
-        description: 'Delicate white sea fillet simmered gently in coconut cream, ground coriander, lime leaf, and aromatic curry jus.',
-        price: 21.00,
-        image: 'assets/images/dish-seafood-platter.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Gluten-Free'],
-        allergens: ['Fish'],
-        options: []
-      },
-      {
-        id: 'dish-sea-06',
-        categoryId: 'cat-seafood',
-        name: 'Grand Zee Seafood Platter',
-        slug: 'seafood-platters',
-        description: 'Lavish collection of grilled lobster tail, king prawns, diver scallops, black mussels, and calamari with dipping emulsions.',
-        price: 48.00,
-        image: 'assets/images/dish-seafood-platter.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special', 'Gluten-Free'],
-        allergens: ['Shellfish', 'Fish', 'Dairy'],
-        options: []
-      },
-
-      // 7. PIZZA
-      {
-        id: 'dish-piz-01',
-        categoryId: 'cat-pizza',
-        name: 'Authentic Margherita Pizza',
-        slug: 'margherita-pizza',
-        description: 'Classic 48-hour fermented Neapolitan dough with crushed San Marzano tomatoes, Fior di Latte mozzarella, and fresh basil.',
-        price: 13.50,
-        image: 'assets/images/dish-margherita-pizza.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy'],
-        options: [
-          { name: 'Crust Preference', choices: ['Classic Neapolitan', 'Thin & Crisp'], default: 'Classic Neapolitan' },
-          { name: 'Extra Topping', choices: ['None', 'Bufala Mozzarella (+€2.50)', 'Spicy Pepper (+€1.50)'], default: 'None' }
-        ]
-      },
-      {
-        id: 'dish-piz-02',
-        categoryId: 'cat-pizza',
-        name: 'Smoked Chicken BBQ Pizza',
-        slug: 'chicken-bbq-pizza',
-        description: 'Smoked pulled chicken breast, tangy rosemary barbecue glaze, caramelized red onions, and smoked scamorza cheese.',
-        price: 16.50,
-        image: 'assets/images/dish-truffle-pizza.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Halal'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-piz-03',
-        categoryId: 'cat-pizza',
-        name: 'Artisanal Beef Pepperoni Pizza',
-        slug: 'beef-pepperoni-pizza',
-        description: 'Rich tomato base, mozzarella, and artisanal spiced beef pepperoni crisped in wood oven with hot honey drizzle.',
-        price: 16.00,
-        image: 'assets/images/dish-margherita-pizza.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Halal'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-piz-04',
-        categoryId: 'cat-pizza',
-        name: 'Frutti di Mare Seafood Pizza',
-        slug: 'seafood-pizza',
-        description: 'San Marzano sauce, baby prawns, squid rings, chopped garlic, chili oil, and delicate buffalo mozzarella.',
-        price: 18.50,
-        image: 'assets/images/dish-truffle-pizza.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: [],
-        allergens: ['Gluten', 'Dairy', 'Shellfish'],
-        options: []
-      },
-      {
-        id: 'dish-piz-05',
-        categoryId: 'cat-pizza',
-        name: 'Quattro Formaggi Cheese Lover Pizza',
-        slug: 'cheese-lover-pizza',
-        description: 'White base with gorgonzola dolce, aged fontina, buffalo mozzarella, and 24-month Parmigiano-Reggiano.',
-        price: 15.50,
-        image: 'assets/images/dish-margherita-pizza.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-piz-06',
-        categoryId: 'cat-pizza',
-        name: 'Charred Garden Vegetable Pizza',
-        slug: 'vegetable-pizza',
-        description: 'Wood-fired zucchini ribbons, sweet bell peppers, wild mushrooms, Kalamata olives, and house herb pesto.',
-        price: 14.50,
-        image: 'assets/images/dish-truffle-pizza.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
-      },
-
-      // 8. PASTA
-      {
-        id: 'dish-pas-01',
-        categoryId: 'cat-pasta',
-        name: 'Fettuccine Chicken Alfredo',
-        slug: 'pasta-chicken-alfredo',
-        description: 'Signature creamy Parmesan emulsion with garlic butter, tender chicken medallions, and flat fettuccine.',
-        price: 18.00,
-        image: 'assets/images/home-signature-pasta.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Halal'],
-        allergens: ['Gluten', 'Dairy', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-pas-02',
-        categoryId: 'cat-pasta',
-        name: 'Slow-Simmered Beef Bolognese',
-        slug: 'beef-bolognese',
-        description: 'Tuscan recipe ragù of prime minced beef, mirepoix, San Marzano tomatoes, and freshly grated Parmigiano.',
-        price: 17.50,
-        image: 'assets/images/dish-beef-lasagna.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: [],
-        allergens: ['Gluten', 'Dairy', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-pas-03',
-        categoryId: 'cat-pasta',
-        name: 'Penne all\'Arrabbiata',
-        slug: 'penne-arrabbiata',
-        description: 'Al dente penne tossed in spicy garlic tomato sauce infused with fiery Calabrian red chilies and fresh parsley.',
-        price: 14.50,
-        image: 'assets/images/dish-penne-arrabbiata.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Vegan Option'],
-        allergens: ['Gluten'],
-        options: [
-          { name: 'Heat Level', choices: ['Mild Spicy', 'Classic Hot', 'Fiery Extreme'], default: 'Classic Hot' }
-        ]
-      },
-      {
-        id: 'dish-pas-04',
-        categoryId: 'cat-pasta',
-        name: 'Seafood Linguine Mare e Monti',
-        slug: 'seafood-pasta',
-        description: 'Linguine with baby prawns, tender squid, clams, cherry tomatoes, and white wine garlic sauce.',
-        price: 21.00,
-        image: 'assets/images/dish-seafood-pasta.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Chef Special'],
-        allergens: ['Gluten', 'Shellfish'],
-        options: []
-      },
-      {
-        id: 'dish-pas-05',
-        categoryId: 'cat-pasta',
-        name: 'Truffle Mac and Cheese',
-        slug: 'mac-and-cheese',
-        description: 'Cavatappi pasta enrobed in a velvety sauce of four cheeses, white truffle oil, and golden herb crumb crust.',
-        price: 15.00,
-        image: 'assets/images/dish-pesto-gnocchi.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-pas-06',
-        categoryId: 'cat-pasta',
-        name: 'Pillowy Creamy Pesto Gnocchi',
-        slug: 'creamy-pesto-pasta',
-        description: 'Handcrafted potato gnocchi dressed in vibrant Genovese basil pesto, toasted pine nuts, and ricotta salata.',
-        price: 16.50,
-        image: 'assets/images/dish-pesto-gnocchi.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy', 'Tree Nuts'],
-        options: []
-      },
-
-      // 9. DESSERTS
-      {
-        id: 'dish-des-01',
-        categoryId: 'cat-desserts',
-        name: 'Molten Chocolate Lava Cake',
-        slug: 'chocolate-lava-cake',
-        description: 'Warm Belgian dark chocolate cake with an oozing liquid ganache core, paired with Madagascar vanilla gelato.',
-        price: 9.50,
-        image: 'assets/images/dish-chocolate-lava.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-des-02',
-        categoryId: 'cat-desserts',
-        name: 'New York Baked Cheesecake',
-        slug: 'cheesecake',
-        description: 'Silky cream cheese filling on butter graham cracker crust, topped with wild raspberry compote.',
-        price: 9.00,
-        image: 'assets/images/dish-cheesecake.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-des-03',
-        categoryId: 'cat-desserts',
-        name: 'Traditional Venetian Tiramisù',
-        slug: 'tiramisu',
-        description: 'Espresso-soaked Savoiardi ladyfingers layered with whipped mascarpone cream and dusted with bitter cocoa powder.',
-        price: 8.50,
-        image: 'assets/images/dish-tiramisu.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy', 'Egg'],
-        options: []
-      },
-      {
-        id: 'dish-des-04',
-        categoryId: 'cat-desserts',
-        name: 'Fudge Brownie with Ice Cream',
-        slug: 'brownie-with-ice-cream',
-        description: 'Warm dense walnut fudge brownie served with salted caramel drizzle and Tahitian vanilla bean ice cream.',
-        price: 8.50,
-        image: 'assets/images/dish-chocolate-lava.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian'],
-        allergens: ['Gluten', 'Dairy', 'Egg', 'Tree Nuts'],
-        options: []
-      },
-      {
-        id: 'dish-des-05',
-        categoryId: 'cat-desserts',
-        name: 'Artisanal Italian Gelato Trio',
-        slug: 'ice-cream',
-        description: 'Three scoops of handcrafted Italian gelato: Pistacchio di Bronte, Dark Chocolate Stracciatella, and Crema.',
-        price: 7.50,
-        image: 'assets/images/dish-cheesecake.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Gluten-Free'],
-        allergens: ['Dairy', 'Tree Nuts'],
-        options: []
-      },
-      {
-        id: 'dish-des-06',
-        categoryId: 'cat-desserts',
-        name: 'Grand Exotic Fruit Platter',
-        slug: 'fruit-platter',
-        description: 'Artfully carved seasonal tropical and Mediterranean fruits served on ice with fresh lime wedges.',
-        price: 8.50,
-        image: 'assets/images/dish-fresh-juices.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-
-      // 10. BEVERAGES
-      {
-        id: 'dish-bev-01',
-        categoryId: 'cat-beverages',
-        name: 'Sparkling Fresh Lime Soda',
-        slug: 'fresh-lime',
-        description: 'Zesty freshly squeezed lime juice with sparkling Italian mineral water, simple syrup, and mint.',
-        price: 4.50,
-        image: 'assets/images/dish-virgin-mojito.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: [
-          { name: 'Style', choices: ['Sweet', 'Salted', 'Sweet & Salted'], default: 'Sweet' }
-        ]
-      },
-      {
-        id: 'dish-bev-02',
-        categoryId: 'cat-beverages',
-        name: 'Iced Vanilla Shakerato',
-        slug: 'iced-coffee',
-        description: 'Fresh espresso shaken over ice with vanilla syrup and organic milk until creamy and chilled.',
-        price: 5.50,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-bev-03',
-        categoryId: 'cat-beverages',
-        name: '18-Hour Slow Cold Brew',
-        slug: 'cold-brew',
-        description: 'Single-origin Arabica beans steeped for 18 hours in cold filtered spring water. Smooth, low acidity, naturally sweet.',
-        price: 5.50,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-      {
-        id: 'dish-bev-04',
-        categoryId: 'cat-beverages',
-        name: 'Sicilian Mint Lemonade',
-        slug: 'mint-lemonade',
-        description: 'Pressed organic lemons infused with garden spearmint leaves, pure cane sugar, and crushed mountain ice.',
-        price: 5.00,
-        image: 'assets/images/dish-virgin-mojito.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-      {
-        id: 'dish-bev-05',
-        categoryId: 'cat-beverages',
-        name: 'Trio of Fresh Cold-Pressed Juices',
-        slug: 'fresh-juices',
-        description: 'Pure cold-pressed juices: Choice of Valencia Orange, Green Detox Apple-Celery, or Pomegranate.',
-        price: 6.00,
-        image: 'assets/images/dish-fresh-juices.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: [
-          { name: 'Flavor', choices: ['Valencia Orange', 'Green Apple Celery', 'Sicilian Pomegranate'], default: 'Valencia Orange' }
-        ]
-      },
-      {
-        id: 'dish-bev-06',
-        categoryId: 'cat-beverages',
-        name: 'Blue Lagoon Artisan Mocktail',
-        slug: 'mocktails',
-        description: 'Curacao-infused citrus nectar, sparkling lemonade, and fresh blueberries served in crystal stemware.',
-        price: 6.50,
-        image: 'assets/images/dish-blue-lagoon.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-
-      // 11. HOT BEVERAGES
-      {
-        id: 'dish-hot-01',
-        categoryId: 'cat-hot-bev',
-        name: 'Artisanal Italian Roast Coffee',
-        slug: 'hot-coffee',
-        description: 'Brewed from our signature Italian Arabica blend, displaying notes of toasted hazelnut and dark chocolate.',
-        price: 3.50,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-      {
-        id: 'dish-hot-02',
-        categoryId: 'cat-hot-bev',
-        name: 'Velveteen Cappuccino Italiano',
-        slug: 'cappuccino',
-        description: 'Rich espresso topped with equal parts steamed milk and dense velvety foam, dusted with cacao.',
-        price: 4.00,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: true,
-        dietary: ['Vegetarian', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: [
-          { name: 'Milk Option', choices: ['Whole Dairy Milk', 'Oat Milk (+€0.50)', 'Almond Milk (+€0.50)'], default: 'Whole Dairy Milk' }
-        ]
-      },
-      {
-        id: 'dish-hot-03',
-        categoryId: 'cat-hot-bev',
-        name: 'Caffè Latte Macchiato',
-        slug: 'cafe-latte',
-        description: 'Layered steamed milk with a gentle shot of golden espresso crema in a tall glass.',
-        price: 4.50,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-hot-04',
-        categoryId: 'cat-hot-bev',
-        name: 'Espresso Doppio',
-        slug: 'espresso',
-        description: 'Double extraction of roasted Italian espresso with hazelnut crema and intense aromatic body.',
-        price: 3.00,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
-      },
-      {
-        id: 'dish-hot-05',
-        categoryId: 'cat-hot-bev',
-        name: 'Spiced Cardamom Masala Chai',
-        slug: 'masala-tea',
-        description: 'Slow-simmered black tea leaves steeped with crushed cardamom, cinnamon bark, cloves, ginger, and creamy milk.',
-        price: 4.50,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegetarian', 'Gluten-Free'],
-        allergens: ['Dairy'],
-        options: []
-      },
-      {
-        id: 'dish-hot-06',
-        categoryId: 'cat-hot-bev',
-        name: 'Organic Jasmine Green Tea',
-        slug: 'green-tea',
-        description: 'Hand-picked whole green tea blossoms infused with gentle jasmine aroma, served in a fine porcelain pot.',
-        price: 4.00,
-        image: 'assets/images/dish-hot-coffee.jpg',
-        isAvailable: true,
-        isFeatured: false,
-        dietary: ['Vegan', 'Gluten-Free'],
-        allergens: [],
-        options: []
+            "id": "cat-hot-bev",
+            "slug": "hot-beverages",
+            "name": "Artisanal Coffee",
+            "sortOrder": 9,
+            "isActive": true
       }
-    ],
+],
+    menu_items: [
+      {
+            "id": "dish-app-01",
+            "categoryId": "cat-appetizers",
+            "name": "Chicken Spring Rolls",
+            "slug": "chicken-spring-rolls",
+            "description": "Crisp golden artisanal rolls stuffed with tender spiced chicken, shredded garden vegetables, and house sweet chili dip.",
+            "price": 8.5,
+            "image": "assets/images/dish-chicken-rolls.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Halal"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Soy"
+            ],
+            "options": [
+                  {
+                        "name": "Dipping Sauce",
+                        "choices": [
+                              "Sweet Chili Jus",
+                              "Spicy Garlic Aioli",
+                              "Truffle Mayo"
+                        ],
+                        "default": "Sweet Chili Jus"
+                  }
+            ]
+      },
+      {
+            "id": "dish-app-02",
+            "categoryId": "cat-appetizers",
+            "name": "Crispy Chicken Wings",
+            "slug": "crispy-chicken-wings",
+            "description": "Double-cooked tender wings tossed in an Italian glazed herb-honey balsamic reduction with sea salt.",
+            "price": 11,
+            "image": "assets/images/dish-crispy-chicken.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Halal"
+            ],
+            "allergens": [
+                  "Gluten"
+            ],
+            "options": [
+                  {
+                        "name": "Spice Level",
+                        "choices": [
+                              "Mild Honey Herb",
+                              "Fiery Calabrian Chili",
+                              "Classic Garlic Butter"
+                        ],
+                        "default": "Mild Honey Herb"
+                  }
+            ]
+      },
+      {
+            "id": "dish-app-03",
+            "categoryId": "cat-appetizers",
+            "name": "Parmesan Truffle French Fries",
+            "slug": "french-fries",
+            "description": "Hand-cut russet potatoes dusted with white truffle essence, sea salt, cracked pepper, and shaved Parmigiano-Reggiano.",
+            "price": 7,
+            "image": "assets/images/dish-truffle-fries.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Vegetarian",
+                  "Gluten-Free Option"
+            ],
+            "allergens": [
+                  "Dairy"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-app-04",
+            "categoryId": "cat-appetizers",
+            "name": "Steamed Chicken Momos",
+            "slug": "chicken-momos",
+            "description": "Handcrafted dumplings packed with finely minced seasoned chicken, scallions, and served with roasted tomato sesame sauce.",
+            "price": 9.5,
+            "image": "assets/images/dish-chicken-momos.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Halal"
+            ],
+            "allergens": [
+                  "Gluten"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-app-05",
+            "categoryId": "cat-appetizers",
+            "name": "Grilled Chicken Club Sandwich",
+            "slug": "chicken-sandwich",
+            "description": "Toasted brioche layered with herb-marinated chicken breast, heirloom tomatoes, butter lettuce, and grain mustard mayonnaise.",
+            "price": 10.5,
+            "image": "assets/images/dish-chicken-sandwich.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Halal"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Egg"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-main-01",
+            "categoryId": "cat-mains",
+            "name": "Grilled Chicken Steak",
+            "slug": "grilled-chicken-steak",
+            "description": "Charcoal-grilled poultry accompanied by charred seasonal greens, silk potato purée, and an aromatic herb roasting jus.",
+            "price": 18.5,
+            "image": "assets/images/home-signature-steak.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special",
+                  "Halal",
+                  "Gluten-Free Option"
+            ],
+            "allergens": [
+                  "Dairy"
+            ],
+            "options": [
+                  {
+                        "name": "Sauce Choice",
+                        "choices": [
+                              "Wild Mushroom & Thyme Jus",
+                              "Black Peppercorn Cognac",
+                              "Garlic Herb Butter"
+                        ],
+                        "default": "Wild Mushroom & Thyme Jus"
+                  },
+                  {
+                        "name": "Side Dish",
+                        "choices": [
+                              "Silk Potato Purée",
+                              "Rosemary Roasted Potatoes",
+                              "Charred Seasonal Greens"
+                        ],
+                        "default": "Silk Potato Purée"
+                  }
+            ]
+      },
+      {
+            "id": "dish-main-02",
+            "categoryId": "cat-mains",
+            "name": "Prime Grilled Beef Tenderloin",
+            "slug": "beef-steak",
+            "description": "Hand-selected aged tenderloin cut seared to perfection over hot coals, roasted bone marrow jus, and caramelized shallots.",
+            "price": 28,
+            "image": "assets/images/dish-beef-tenderloin.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special",
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Dairy"
+            ],
+            "options": [
+                  {
+                        "name": "Doneness",
+                        "choices": [
+                              "Rare",
+                              "Medium-Rare",
+                              "Medium",
+                              "Medium-Well",
+                              "Well-Done"
+                        ],
+                        "default": "Medium-Rare"
+                  },
+                  {
+                        "name": "Sauce",
+                        "choices": [
+                              "Truffle Jus",
+                              "Green Peppercorn Sauce",
+                              "Garlic Herb Compound Butter"
+                        ],
+                        "default": "Truffle Jus"
+                  }
+            ]
+      },
+      {
+            "id": "dish-main-03",
+            "categoryId": "cat-mains",
+            "name": "Wood-Smoked BBQ Glazed Chicken",
+            "slug": "bbq-chicken",
+            "description": "Farm chicken slow-smoked over applewood embers and basted with an artisanal honey-balsamic barbecue glaze.",
+            "price": 19,
+            "image": "assets/images/dish-bbq-chicken.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Halal",
+                  "Gluten-Free"
+            ],
+            "allergens": [],
+            "options": []
+      },
+      {
+            "id": "dish-main-04",
+            "categoryId": "cat-mains",
+            "name": "Rosemary Garlic Lamb Chops",
+            "slug": "lamb-chops",
+            "description": "Tender Australian lamb chops grilled over open wood fire, served with charred broccolini and Chianti demi-glace.",
+            "price": 29.5,
+            "image": "assets/images/dish-lamb-chops.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special",
+                  "Halal",
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Dairy"
+            ],
+            "options": [
+                  {
+                        "name": "Doneness",
+                        "choices": [
+                              "Medium-Rare",
+                              "Medium",
+                              "Medium-Well"
+                        ],
+                        "default": "Medium-Rare"
+                  }
+            ]
+      },
+      {
+            "id": "dish-main-05",
+            "categoryId": "cat-mains",
+            "name": "Wok-Tossed Chicken Chowmein",
+            "slug": "chicken-chowmein",
+            "description": "Artisanal egg noodles flash-fried with marinated chicken slices, julienned peppers, scallions, and light oyster soy.",
+            "price": 14.5,
+            "image": "assets/images/dish-chicken-chowmein.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Halal"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Egg",
+                  "Soy"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-rice-01",
+            "categoryId": "cat-biryani",
+            "name": "Royal Fragrant Chicken Biryani",
+            "slug": "chicken-biryani",
+            "description": "Slow-dum cooked aged basmati rice layered with saffron, star anise, caramelised onions, and tender marinated chicken pieces.",
+            "price": 16.5,
+            "image": "assets/images/dish-chicken-biryani.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Halal",
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Dairy"
+            ],
+            "options": [
+                  {
+                        "name": "Spice Level",
+                        "choices": [
+                              "Mild Aromatic",
+                              "Classic Medium",
+                              "Spicy Royal"
+                        ],
+                        "default": "Classic Medium"
+                  },
+                  {
+                        "name": "Accompaniment",
+                        "choices": [
+                              "Cucumber Mint Raita",
+                              "Spiced Gravy Jus"
+                        ],
+                        "default": "Cucumber Mint Raita"
+                  }
+            ]
+      },
+      {
+            "id": "dish-rice-02",
+            "categoryId": "cat-biryani",
+            "name": "Traditional Awadhi Mutton Biryani",
+            "slug": "mutton-biryani",
+            "description": "Succulent prime bone-in mutton simmered in rich whole spices, sealed in a handi with basmati rice and Kashmiri saffron.",
+            "price": 19.5,
+            "image": "assets/images/dish-mutton-biryani.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special",
+                  "Halal",
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Dairy"
+            ],
+            "options": [
+                  {
+                        "name": "Accompaniment",
+                        "choices": [
+                              "Cucumber Mint Raita",
+                              "Mirchi Ka Salan Gravy"
+                        ],
+                        "default": "Cucumber Mint Raita"
+                  }
+            ]
+      },
+      {
+            "id": "dish-sea-01",
+            "categoryId": "cat-seafood",
+            "name": "Jumbo Grilled Mediterranean Prawns",
+            "slug": "grilled-prawns",
+            "description": "Charcoal-grilled king prawns brushed with extra virgin olive oil, garlic confit, Meyer lemon, and fresh sea salt.",
+            "price": 24.5,
+            "image": "assets/images/dish-grilled-prawns.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special",
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Shellfish"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-sea-02",
+            "categoryId": "cat-seafood",
+            "name": "Butter Garlic Tiger Prawns",
+            "slug": "butter-garlic-prawns",
+            "description": "Pan-seared jumbo prawns poached in emulsion of cultured French butter, crushed roasted garlic, and chopped parsley.",
+            "price": 23,
+            "image": "assets/images/dish-garlic-prawns.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Shellfish",
+                  "Dairy"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-sea-03",
+            "categoryId": "cat-seafood",
+            "name": "Pan-Seared Chilean Sea Bass",
+            "slug": "grilled-fish",
+            "description": "Crisp-skinned Chilean sea bass rested over saffron fennel risotto, accompanied by a light lemon thyme reduction.",
+            "price": 32,
+            "image": "assets/images/home-gallery-seabass.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special",
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Fish",
+                  "Dairy"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-sea-04",
+            "categoryId": "cat-seafood",
+            "name": "Grand Zee Seafood Platter",
+            "slug": "seafood-platters",
+            "description": "Lavish collection of grilled lobster tail, king prawns, diver scallops, black mussels, and calamari with dipping emulsions.",
+            "price": 48,
+            "image": "assets/images/dish-seafood-platter.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special",
+                  "Gluten-Free"
+            ],
+            "allergens": [
+                  "Shellfish",
+                  "Fish",
+                  "Dairy"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-piz-01",
+            "categoryId": "cat-pizza",
+            "name": "Authentic Margherita Pizza",
+            "slug": "margherita-pizza",
+            "description": "Classic 48-hour fermented Neapolitan dough with crushed San Marzano tomatoes, Fior di Latte mozzarella, and fresh basil.",
+            "price": 13.5,
+            "image": "assets/images/dish-margherita-pizza.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegetarian"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy"
+            ],
+            "options": [
+                  {
+                        "name": "Crust Preference",
+                        "choices": [
+                              "Classic Neapolitan",
+                              "Thin & Crisp"
+                        ],
+                        "default": "Classic Neapolitan"
+                  },
+                  {
+                        "name": "Extra Topping",
+                        "choices": [
+                              "None",
+                              "Bufala Mozzarella (+€2.50)",
+                              "Spicy Pepper (+€1.50)"
+                        ],
+                        "default": "None"
+                  }
+            ]
+      },
+      {
+            "id": "dish-piz-02",
+            "categoryId": "cat-pizza",
+            "name": "Gourmet Truffle & Wild Mushroom Pizza",
+            "slug": "truffle-pizza",
+            "description": "White base pizza with roasted forest mushrooms, smoked scamorza, black truffle shavings, and thyme oil.",
+            "price": 16.5,
+            "image": "assets/images/dish-truffle-pizza.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegetarian"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-pas-01",
+            "categoryId": "cat-pasta",
+            "name": "Chicken Alfredo Fettuccine",
+            "slug": "pasta-chicken-alfredo",
+            "description": "Handcrafted egg fettuccine enrobed in double cultured butter, 24-month aged Parmigiano-Reggiano, and pan-seared chicken supreme.",
+            "price": 18,
+            "image": "assets/images/home-signature-pasta.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Halal"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy",
+                  "Egg"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-pas-02",
+            "categoryId": "cat-pasta",
+            "name": "Classic Baked Beef Lasagna",
+            "slug": "beef-lasagna",
+            "description": "Layer upon layer of fresh pasta sheets, slow-simmered Bolognese ragù, silky béchamel sauce, and golden grated Parmesan.",
+            "price": 17,
+            "image": "assets/images/dish-beef-lasagna.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy",
+                  "Egg"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-pas-03",
+            "categoryId": "cat-pasta",
+            "name": "Penne all'Arrabbiata",
+            "slug": "penne-arrabbiata",
+            "description": "Al dente penne tossed in spicy garlic tomato sauce infused with fiery Calabrian red chilies and fresh parsley.",
+            "price": 14.5,
+            "image": "assets/images/dish-penne-arrabbiata.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Vegetarian",
+                  "Vegan Option"
+            ],
+            "allergens": [
+                  "Gluten"
+            ],
+            "options": [
+                  {
+                        "name": "Heat Level",
+                        "choices": [
+                              "Mild Spicy",
+                              "Classic Hot",
+                              "Fiery Extreme"
+                        ],
+                        "default": "Classic Hot"
+                  }
+            ]
+      },
+      {
+            "id": "dish-pas-04",
+            "categoryId": "cat-pasta",
+            "name": "Pillowy Creamy Pesto Gnocchi",
+            "slug": "creamy-pesto-pasta",
+            "description": "Handcrafted potato gnocchi dressed in vibrant Genovese basil pesto, toasted pine nuts, and ricotta salata.",
+            "price": 16.5,
+            "image": "assets/images/dish-pesto-gnocchi.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegetarian"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy",
+                  "Tree Nuts"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-pas-05",
+            "categoryId": "cat-pasta",
+            "name": "Seafood Linguine Mare e Monti",
+            "slug": "seafood-pasta",
+            "description": "Linguine with baby prawns, tender squid, clams, cherry tomatoes, and white wine garlic sauce.",
+            "price": 21,
+            "image": "assets/images/dish-seafood-pasta.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Chef Special"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Shellfish"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-des-01",
+            "categoryId": "cat-desserts",
+            "name": "Molten Chocolate Lava Cake",
+            "slug": "chocolate-lava-cake",
+            "description": "Warm Belgian dark chocolate cake with an oozing liquid ganache core, paired with Madagascar vanilla gelato.",
+            "price": 9.5,
+            "image": "assets/images/dish-chocolate-lava.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegetarian"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy",
+                  "Egg"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-des-02",
+            "categoryId": "cat-desserts",
+            "name": "New York Baked Cheesecake",
+            "slug": "cheesecake",
+            "description": "Silky cream cheese filling on butter graham cracker crust, topped with wild raspberry compote.",
+            "price": 9,
+            "image": "assets/images/dish-cheesecake.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Vegetarian"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy",
+                  "Egg"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-des-03",
+            "categoryId": "cat-desserts",
+            "name": "Traditional Venetian Tiramisù",
+            "slug": "tiramisu",
+            "description": "Espresso-soaked Savoiardi ladyfingers layered with whipped mascarpone cream and dusted with bitter cocoa powder.",
+            "price": 8.5,
+            "image": "assets/images/dish-tiramisu.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegetarian"
+            ],
+            "allergens": [
+                  "Gluten",
+                  "Dairy",
+                  "Egg"
+            ],
+            "options": []
+      },
+      {
+            "id": "dish-bev-01",
+            "categoryId": "cat-beverages",
+            "name": "Sicilian Mint Mojito & Lemonade",
+            "slug": "mint-lemonade",
+            "description": "Pressed organic lemons infused with garden spearmint leaves, pure cane sugar, and crushed mountain ice.",
+            "price": 5,
+            "image": "assets/images/dish-virgin-mojito.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegan",
+                  "Gluten-Free"
+            ],
+            "allergens": [],
+            "options": []
+      },
+      {
+            "id": "dish-bev-02",
+            "categoryId": "cat-beverages",
+            "name": "Trio of Fresh Cold-Pressed Juices",
+            "slug": "fresh-juices",
+            "description": "Pure cold-pressed juices: Choice of Valencia Orange, Green Detox Apple-Celery, or Pomegranate.",
+            "price": 6,
+            "image": "assets/images/dish-fresh-juices.jpg",
+            "isAvailable": true,
+            "isFeatured": false,
+            "dietary": [
+                  "Vegan",
+                  "Gluten-Free"
+            ],
+            "allergens": [],
+            "options": [
+                  {
+                        "name": "Flavor",
+                        "choices": [
+                              "Valencia Orange",
+                              "Green Apple Celery",
+                              "Sicilian Pomegranate"
+                        ],
+                        "default": "Valencia Orange"
+                  }
+            ]
+      },
+      {
+            "id": "dish-bev-03",
+            "categoryId": "cat-beverages",
+            "name": "Blue Lagoon Artisan Mocktail",
+            "slug": "mocktails",
+            "description": "Curacao-infused citrus nectar, sparkling lemonade, and fresh blueberries served in crystal stemware.",
+            "price": 6.5,
+            "image": "assets/images/dish-blue-lagoon.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegan",
+                  "Gluten-Free"
+            ],
+            "allergens": [],
+            "options": []
+      },
+      {
+            "id": "dish-hot-01",
+            "categoryId": "cat-hot-bev",
+            "name": "Artisanal Italian Roast Coffee & Espresso",
+            "slug": "hot-coffee",
+            "description": "Brewed from our signature Italian Arabica blend, displaying notes of toasted hazelnut, dark chocolate, and velvet crema.",
+            "price": 3.5,
+            "image": "assets/images/dish-hot-coffee.jpg",
+            "isAvailable": true,
+            "isFeatured": true,
+            "dietary": [
+                  "Vegan",
+                  "Gluten-Free"
+            ],
+            "allergens": [],
+            "options": [
+                  {
+                        "name": "Preparation Style",
+                        "choices": [
+                              "Single Espresso",
+                              "Double Espresso",
+                              "Classic Cappuccino (+€0.50)",
+                              "Caffè Latte (+€0.50)"
+                        ],
+                        "default": "Single Espresso"
+                  }
+            ]
+      }
+],
     orders: [
       {
         id: 'ord-seed-01',

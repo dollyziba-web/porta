@@ -78,7 +78,6 @@ async function runDirectSuite() {
     'index.html',
     'about.html',
     'services.html',
-    'gallery.html',
     'contact.html',
     'menu.html',
     'cart.html',
@@ -122,11 +121,18 @@ async function runDirectSuite() {
   });
 
   // 3. Menu API
-  await test('API: GET /api/menu returns 11 categories and 69 dishes', async () => {
+  await test('API: GET /api/menu returns curated categories and 30 dishes with 100% unique images', async () => {
     const res = await invokeApi('GET', '/api/menu');
     if (res.statusCode !== 200 || !res.body.success) throw new Error('Failed');
-    if (res.body.categories.length < 11) throw new Error(`Only ${res.body.categories.length} categories`);
-    if (res.body.items.length < 60) throw new Error(`Only ${res.body.items.length} dishes`);
+    if (res.body.categories.length < 9) throw new Error(`Only ${res.body.categories.length} categories`);
+    if (res.body.items.length !== 30) throw new Error(`Dish count: ${res.body.items.length}`);
+
+    // Verify 100% unique images (zero duplicates)
+    const images = res.body.items.map(i => i.image);
+    const uniqueImages = new Set(images);
+    if (images.length !== uniqueImages.size) {
+      throw new Error(`Duplicate images found! Total: ${images.length}, Unique: ${uniqueImages.size}`);
+    }
   });
 
   // 4. Admin Login

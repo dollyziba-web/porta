@@ -6,7 +6,6 @@ const APP_SHELL = [
   'index.html',
   'about.html',
   'services.html',
-  'gallery.html',
   'contact.html',
   'menu.html',
   'cart.html',
