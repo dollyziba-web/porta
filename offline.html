@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline — Zee Eatery | Italian & International Fine Dining</title>
+  <meta name="theme-color" content="#100A07">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/luxury-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 20%, #24130C 0%, #100A07 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      color: #F3EBDD;
+      text-align: center;
+    }
+    .offline-card {
+      max-width: 580px;
+      background: rgba(36, 19, 12, 0.75);
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: 12px;
+      padding: 3rem 2.5rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .offline-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: rgba(196, 154, 69, 0.12);
+      border: 1px solid rgba(196, 154, 69, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #D6B878;
+    }
+    .offline-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #F3EBDD;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+    .offline-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C49A45;
+      margin-bottom: 1.5rem;
+    }
+    .offline-desc {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(243, 235, 221, 0.8);
+      margin-bottom: 2rem;
+    }
+    .offline-notice {
+      background: rgba(196, 154, 69, 0.08);
+      border-left: 3px solid #C49A45;
+      padding: 0.85rem 1.25rem;
+      text-align: left;
+      font-size: 0.85rem;
+      color: #D6B878;
+      border-radius: 4px;
+      margin-bottom: 2rem;
+    }
+    .offline-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+      color: #100A07;
+      border: 1px solid #D6B878;
+    }
+    .btn-gold:hover {
+      box-shadow: 0 0 25px rgba(214, 184, 120, 0.45);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(196, 154, 69, 0.5);
+      color: #F3EBDD;
+    }
+    .btn-outline:hover {
+      border-color: #D6B878;
+      color: #D6B878;
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-card">
+    <div class="offline-icon">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+        <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+        <line x1="12" y1="20" x2="12.01" y2="20"></line>
+      </svg>
+    </div>
+    <div class="offline-sub">Connection Interrupted</div>
+    <h1 class="offline-title">You Are Currently Offline</h1>
+    <p class="offline-desc">
+      Your device seems to have lost its internet connection. You can still review previously cached menu items and restaurant information, but live order submissions and table reservations require an active internet connection.
+    </p>
+
+    <div class="offline-notice">
+      <strong>Important Dining Notice:</strong> For your security, new food orders, card payments, and table reservations cannot be completed while offline to prevent duplicate charges or scheduling conflicts.
+    </div>
+
+    <div class="offline-actions">
+      <button onclick="window.location.reload()" class="btn-offline btn-gold">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        Retry Connection
+      </button>
+      <a href="index.html" class="btn-offline btn-outline">Return to Home</a>
+    </div>
+  </div>
+</body>
+</html>

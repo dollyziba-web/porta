@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — Zee Eatery | Italy</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#100A07">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/luxury-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <style>
+    .dashboard-layout {
+      padding: calc(var(--navbar-height) + 3rem) 1.5rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      min-height: 80vh;
+    }
+    .dash-sidebar {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: 8px;
+      padding: 1.75rem;
+      height: fit-content;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    }
+    .dash-user-badge {
+      text-align: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.2);
+      margin-bottom: 1.5rem;
+    }
+    .user-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+      color: #100A07;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 auto 0.75rem;
+      box-shadow: 0 0 20px rgba(214, 184, 120, 0.35);
+    }
+    .dash-user-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      color: #F3EBDD;
+      margin: 0;
+    }
+    .dash-user-email {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.8rem;
+      color: #C49A45;
+    }
+    .dash-nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .dash-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: rgba(243, 235, 221, 0.75);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.25s ease;
+    }
+    .dash-nav-btn:hover, .dash-nav-btn.active {
+      color: #D6B878;
+      background: rgba(196, 154, 69, 0.12);
+      border-color: rgba(196, 154, 69, 0.3);
+    }
+    .dash-main-content {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: 8px;
+      padding: 2.25rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    }
+    .dash-sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.2);
+      margin-bottom: 2rem;
+    }
+    .dash-sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      color: #F3EBDD;
+      margin: 0;
+    }
+    .stats-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-metric-card {
+      background: #100A07;
+      border: 1px solid rgba(196, 154, 69, 0.3);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .stat-metric-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #D6B878;
+      margin-bottom: 0.25rem;
+    }
+    .stat-metric-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(243, 235, 221, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .dash-record-card {
+      background: #100A07;
+      border: 1px solid rgba(196, 154, 69, 0.2);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .dash-record-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.12);
+    }
+    @media (max-width: 900px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="bg-espresso">
+
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-symbol">Z</div>
+        <div class="logo-text-group">
+          <span class="logo-title">ZEE EATERY</span>
+          <span class="logo-sub">ITALIA &bull; FINE DINING</span>
+        </div>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Our Menu</a>
+        <a href="reservation.html" class="nav-link">Reserve a Table</a>
+        <a href="account.html" class="nav-link active">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="ZeeAuth.logout()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="dash-sidebar">
+      <div class="dash-user-badge">
+        <div class="user-avatar" id="avatarInitial">Z</div>
+        <h2 class="dash-user-name" id="userNameDisplay">Customer</h2>
+        <div class="dash-user-email" id="userEmailDisplay">Loading...</div>
+      </div>
+
+      <ul class="dash-nav-list">
+        <li><button class="dash-nav-btn active" onclick="switchSection('overview')">Overview</button></li>
+        <li><button class="dash-nav-btn" onclick="switchSection('orders')">My Orders</button></li>
+        <li><button class="dash-nav-btn" onclick="switchSection('reservations')">My Reservations</button></li>
+        <li><button class="dash-nav-btn" onclick="switchSection('addresses')">Saved Addresses</button></li>
+        <li><button class="dash-nav-btn" onclick="switchSection('profile')">Profile & Password</button></li>
+        <li><button class="dash-nav-btn" onclick="ZeeAuth.logout()" style="color:#E53935;">Sign Out</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Panes -->
+    <section class="dash-main-content">
+      <!-- 1. OVERVIEW SECTION -->
+      <div id="sec-overview" class="dash-pane">
+        <div class="dash-sec-header">
+          <h2 class="dash-sec-title">Dining Overview</h2>
+          <span style="font-family:'Montserrat',sans-serif;font-size:0.75rem;color:#C49A45;letter-spacing:0.1em;text-transform:uppercase;">Account Portal</span>
+        </div>
+
+        <div class="stats-overview-grid">
+          <div class="stat-metric-card">
+            <div class="stat-metric-value" id="statOrdersCount">0</div>
+            <div class="stat-metric-label">Completed Orders</div>
+          </div>
+          <div class="stat-metric-card">
+            <div class="stat-metric-value" id="statReservationsCount">0</div>
+            <div class="stat-metric-label">Table Reservations</div>
+          </div>
+          <div class="stat-metric-card">
+            <div class="stat-metric-value" id="statFavoritesCount">Italy</div>
+            <div class="stat-metric-label">Dining Location</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem;">
+          <a href="menu.html" class="btn btn-gold btn-md">Order Food Online &rarr;</a>
+          <a href="reservation.html" class="btn btn-outline btn-md">Book a Table &rarr;</a>
+        </div>
+
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:#F3EBDD; margin-bottom:1rem;">
+          Recent Orders
+        </h3>
+        <div id="overviewRecentOrders">Loading records...</div>
+      </div>
+
+      <!-- 2. MY ORDERS SECTION -->
+      <div id="sec-orders" class="dash-pane" style="display:none;">
+        <div class="dash-sec-header">
+          <h2 class="dash-sec-title">Order History & Tracking</h2>
+          <a href="menu.html" class="btn btn-gold btn-sm">+ New Order</a>
+        </div>
+        <div id="ordersListContainer">Loading your orders...</div>
+      </div>
+
+      <!-- 3. MY RESERVATIONS SECTION -->
+      <div id="sec-reservations" class="dash-pane" style="display:none;">
+        <div class="dash-sec-header">
+          <h2 class="dash-sec-title">Table Reservations</h2>
+          <a href="reservation.html" class="btn btn-gold btn-sm">+ Reserve Table</a>
+        </div>
+        <div id="reservationsListContainer">Loading your reservations...</div>
+      </div>
+
+      <!-- 4. SAVED ADDRESSES SECTION -->
+      <div id="sec-addresses" class="dash-pane" style="display:none;">
+        <div class="dash-sec-header">
+          <h2 class="dash-sec-title">Saved Delivery Addresses</h2>
+        </div>
+        <div id="addressesListContainer">Loading saved addresses...</div>
+      </div>
+
+      <!-- 5. PROFILE & PASSWORD SECTION -->
+      <div id="sec-profile" class="dash-pane" style="display:none;">
+        <div class="dash-sec-header">
+          <h2 class="dash-sec-title">Profile Settings & Security</h2>
+        </div>
+        <form id="profileForm" onsubmit="handleProfileUpdate(event)" style="max-width:540px; margin-bottom:3rem;">
+          <h4 style="color:#D6B878; font-family:'Montserrat',sans-serif; font-size:0.8rem; text-transform:uppercase; margin-bottom:1rem;">Contact Information</h4>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="profFullName" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="profPhone" class="form-input" required>
+          </div>
+          <button type="submit" class="btn btn-gold btn-sm">Save Profile Changes</button>
+        </form>
+
+        <form id="passwordForm" onsubmit="handlePasswordChange(event)" style="max-width:540px;">
+          <h4 style="color:#D6B878; font-family:'Montserrat',sans-serif; font-size:0.8rem; text-transform:uppercase; margin-bottom:1rem;">Change Password</h4>
+          <div class="form-group">
+            <label class="form-label">Current Password</label>
+            <input type="password" id="currPassword" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password (min. 6 characters)</label>
+            <input type="password" id="newPassword" class="form-input" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-outline btn-sm">Update Password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentUser = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = ZeeAuth.getUser();
+      if (!currentUser) {
+        window.location.href = 'auth.html';
+        return;
+      }
+
+      // Populate user info
+      document.getElementById('userNameDisplay').textContent = currentUser.fullName || 'Valued Guest';
+      document.getElementById('userEmailDisplay').textContent = currentUser.email;
+      document.getElementById('avatarInitial').textContent = (currentUser.fullName || 'Z').charAt(0).toUpperCase();
+
+      document.getElementById('profFullName').value = currentUser.fullName || '';
+      document.getElementById('profPhone').value = currentUser.phone || '';
+
+      loadCustomerData();
+    });
+
+    window.switchSection = function(secName) {
+      document.querySelectorAll('.dash-pane').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.dash-nav-btn').forEach(b => b.classList.remove('active'));
+
+      const pane = document.getElementById(`sec-${secName}`);
+      if (pane) pane.style.display = 'block';
+
+      const activeBtn = Array.from(document.querySelectorAll('.dash-nav-btn')).find(b => b.textContent.toLowerCase().includes(secName));
+      if (activeBtn) activeBtn.classList.add('active');
+    };
+
+    async function loadCustomerData() {
+      const token = ZeeAuth.getToken();
+      const headers = { 'Authorization': `Bearer ${token}` };
+
+      // Load Orders
+      try {
+        const res = await fetch('/api/customer/orders', { headers });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('statOrdersCount').textContent = data.orders.length;
+          renderOrders(data.orders);
+        }
+      } catch (e) {
+        console.error('Failed to load customer orders:', e);
+      }
+
+      // Load Reservations
+      try {
+        const res = await fetch('/api/customer/reservations', { headers });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('statReservationsCount').textContent = data.reservations.length;
+          renderReservations(data.reservations);
+        }
+      } catch (e) {
+        console.error('Failed to load customer reservations:', e);
+      }
+
+      // Load Addresses
+      renderAddresses(currentUser.addresses || []);
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById('ordersListContainer');
+      const recentContainer = document.getElementById('overviewRecentOrders');
+
+      if (!orders || orders.length === 0) {
+        const emptyHtml = `<div style="color:rgba(243,235,221,0.6); padding:2rem 0; text-align:center;">No dining orders placed yet. <a href="menu.html" style="color:#D6B878;">Browse our menu</a> to place your first order.</div>`;
+        container.innerHTML = emptyHtml;
+        recentContainer.innerHTML = emptyHtml;
+        return;
+      }
+
+      let html = '';
+      orders.forEach(order => {
+        let itemsSummary = (order.items || []).map(i => `${i.quantity}× ${i.name}`).join(', ');
+        html += `
+          <div class="dash-record-card">
+            <div class="dash-record-header">
+              <div>
+                <strong style="color:#D6B878; font-family:'Montserrat',sans-serif; letter-spacing:0.05em;">${order.reference}</strong>
+                <span style="font-size:0.8rem; color:rgba(243,235,221,0.6); margin-left:0.75rem;">${new Date(order.createdAt).toLocaleDateString()}</span>
+              </div>
+              <div>
+                <span class="badge-tag ${order.status === 'cancelled' ? 'badge-allergen' : 'badge-chef'}">
+                  ${order.status.replace(/_/g, ' ').toUpperCase()}
+                </span>
+              </div>
+            </div>
+            <div style="font-size:0.9rem; margin-bottom:1rem; color:#F3EBDD;">
+              ${itemsSummary}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; border-top:1px dashed rgba(196,154,69,0.2); padding-top:0.75rem;">
+              <div style="font-weight:700; color:#D6B878; font-family:'Montserrat',sans-serif;">
+                Total: €${order.total.toFixed(2)} (${order.paymentMethod.toUpperCase()})
+              </div>
+              <div style="display:flex; gap:0.6rem;">
+                <a href="track.html?ref=${encodeURIComponent(order.reference)}" class="btn btn-outline btn-sm">Track Status</a>
+                <button class="btn btn-gold btn-sm" onclick="handleReorder('${order.id}')">Reorder</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      recentContainer.innerHTML = orders.slice(0, 3).map(order => `
+        <div style="display:flex; justify-content:space-between; padding:0.85rem 0; border-bottom:1px solid rgba(196,154,69,0.15); font-size:0.9rem;">
+          <div>
+            <strong style="color:#D6B878;">${order.reference}</strong> — ${new Date(order.createdAt).toLocaleDateString()}
+          </div>
+          <div>
+            <span style="color:#C49A45; font-weight:600;">€${order.total.toFixed(2)}</span>
+            <a href="track.html?ref=${encodeURIComponent(order.reference)}" style="color:#D6B878; margin-left:1rem; text-decoration:none;">Track &rarr;</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderReservations(reservations) {
+      const container = document.getElementById('reservationsListContainer');
+      if (!reservations || reservations.length === 0) {
+        container.innerHTML = `<div style="color:rgba(243,235,221,0.6); padding:2rem 0; text-align:center;">No table reservations scheduled. <a href="reservation.html" style="color:#D6B878;">Book a table</a> for an unforgettable evening.</div>`;
+        return;
+      }
+
+      let html = '';
+      reservations.forEach(resv => {
+        html += `
+          <div class="dash-record-card">
+            <div class="dash-record-header">
+              <div>
+                <strong style="color:#D6B878; font-family:'Montserrat',sans-serif;">${resv.reference}</strong>
+                <span style="font-size:0.8rem; color:rgba(243,235,221,0.6); margin-left:0.75rem;">Reserved: ${resv.date} at ${resv.time}</span>
+              </div>
+              <div>
+                <span class="badge-tag ${resv.status === 'confirmed' ? 'badge-diet' : (resv.status === 'cancelled' ? 'badge-allergen' : 'badge-chef')}">
+                  ${resv.status.toUpperCase()}
+                </span>
+              </div>
+            </div>
+            <div style="font-size:0.9rem; color:#F3EBDD; margin-bottom:0.75rem;">
+              <strong>${resv.guests} Guests</strong> &bull; Occasion: ${resv.occasion}
+              ${resv.specialRequests ? `<br><em style="color:#C49A45; font-size:0.85rem;">Notes: ${resv.specialRequests}</em>` : ''}
+            </div>
+            ${resv.status !== 'cancelled' ? `
+              <div style="text-align:right;">
+                <button class="btn btn-outline btn-sm" onclick="cancelReservation('${resv.id}')" style="color:#EF5350; border-color:rgba(239,83,80,0.4);">
+                  Cancel Booking
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderAddresses(addresses) {
+      const container = document.getElementById('addressesListContainer');
+      if (!addresses || addresses.length === 0) {
+        container.innerHTML = `<div style="color:rgba(243,235,221,0.6); padding:1rem 0;">No saved delivery addresses. Addresses used at checkout will be saved here automatically.</div>`;
+        return;
+      }
+      container.innerHTML = addresses.map(a => `
+        <div class="dash-record-card">
+          <strong style="color:#D6B878;">${a.label || 'Delivery Address'}</strong>
+          <p style="margin:4px 0 0; color:#F3EBDD; font-size:0.9rem;">${a.street}, ${a.city} (${a.postalCode}), ${a.country || 'Italy'}</p>
+        </div>
+      `).join('');
+    }
+
+    window.handleReorder = async function(orderId) {
+      const token = ZeeAuth.getToken();
+      try {
+        const res = await fetch(`/api/customer/orders/${orderId}/reorder`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data.success && data.cartItems) {
+          data.cartItems.forEach(item => {
+            ZeeCart.add(item, item.options, item.quantity);
+          });
+          if (data.unavailableNotice) {
+            alert(data.unavailableNotice);
+          }
+          ZeeCart.openDrawer();
+        }
+      } catch (e) {
+        alert('Failed to initiate reorder: ' + e.message);
+      }
+    };
+
+    window.cancelReservation = async function(resId) {
+      if (!confirm('Are you sure you wish to cancel this dining reservation?')) return;
+      const token = ZeeAuth.getToken();
+      try {
+        const res = await fetch(`/api/customer/reservations/${resId}/cancel`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Reservation has been cancelled.');
+          loadCustomerData();
+        }
+      } catch (e) {
+        alert('Failed to cancel reservation.');
+      }
+    };
+
+    window.handleProfileUpdate = async function(e) {
+      e.preventDefault();
+      const token = ZeeAuth.getToken();
+      const fullName = document.getElementById('profFullName').value.trim();
+      const phone = document.getElementById('profPhone').value.trim();
+
+      try {
+        const res = await fetch('/api/auth/profile', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({ fullName, phone })
+        });
+        const data = await res.json();
+        if (data.success) {
+          ZeeAuth.setSession(token, data.user);
+          alert('Profile information updated successfully.');
+        }
+      } catch (e) {
+        alert('Failed to update profile.');
+      }
+    };
+
+    window.handlePasswordChange = async function(e) {
+      e.preventDefault();
+      const token = ZeeAuth.getToken();
+      const currentPassword = document.getElementById('currPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+
+      try {
+        const res = await fetch('/api/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({ currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Password successfully changed.');
+          document.getElementById('passwordForm').reset();
+        } else {
+          alert('Password update error: ' + data.error);
+        }
+      } catch (e) {
+        alert('Failed to change password.');
+      }
+    };
+  </script>
+</body>
+</html>

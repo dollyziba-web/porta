@@ -1,0 +1,699 @@
+/* ==========================================================================
+   ZEE EATERY — WEB APPLICATION & PWA LUXURY EXTENSIONS
+   Deep Espresso (#100A07), Antique Gold (#C49A45), Champagne Gold (#D6B878)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL FLOATING ACTION BUTTONS (WHATSAPP & CART)
+   -------------------------------------------------------------------------- */
+.floating-actions-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 999;
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float-btn {
+  width: 58px;
+  height: 58px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+  text-decoration: none;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.whatsapp-float-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+  color: #FFFFFF;
+}
+
+.whatsapp-float-btn .tooltip {
+  position: absolute;
+  right: 70px;
+  background: rgba(16, 10, 7, 0.95);
+  color: #F3EBDD;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 154, 69, 0.4);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float-btn:hover .tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Floating Cart Button */
+.cart-float-btn {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #100A07;
+  box-shadow: 0 8px 25px rgba(196, 154, 69, 0.45);
+  cursor: pointer;
+  border: 1px solid #F3EBDD;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.cart-float-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 32px rgba(214, 184, 120, 0.65);
+}
+
+.cart-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #E53935;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #100A07;
+}
+
+/* --------------------------------------------------------------------------
+   2. SLIDE-OVER LUXURY CART DRAWER
+   -------------------------------------------------------------------------- */
+.cart-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.cart-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  background: #180D08;
+  border-left: 1px solid rgba(196, 154, 69, 0.35);
+  box-shadow: -15px 0 40px rgba(0, 0, 0, 0.8);
+  z-index: 10001;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-drawer-overlay.active .cart-drawer {
+  transform: translateX(0);
+}
+
+.cart-drawer-header {
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid rgba(196, 154, 69, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #100A07;
+}
+
+.cart-drawer-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #F3EBDD;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cart-drawer-close {
+  background: transparent;
+  border: none;
+  color: #D6B878;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cart-drawer-close:hover {
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+.cart-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cart-empty-state {
+  margin: auto;
+  text-align: center;
+  padding: 2rem;
+  color: rgba(243, 235, 221, 0.6);
+}
+
+.cart-empty-state svg {
+  margin-bottom: 1rem;
+  color: #C49A45;
+}
+
+.cart-item-card {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(196, 154, 69, 0.15);
+}
+
+.cart-item-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(196, 154, 69, 0.3);
+  flex-shrink: 0;
+}
+
+.cart-item-details {
+  flex: 1;
+}
+
+.cart-item-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #F3EBDD;
+  margin: 0 0 0.25rem;
+}
+
+.cart-item-options {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.75rem;
+  color: #C49A45;
+  margin-bottom: 0.5rem;
+}
+
+.cart-item-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-item-price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: #D6B878;
+  font-size: 0.95rem;
+}
+
+.cart-qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(196, 154, 69, 0.4);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #100A07;
+}
+
+.cart-qty-btn {
+  background: transparent;
+  border: none;
+  color: #D6B878;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cart-qty-btn:hover {
+  background: rgba(196, 154, 69, 0.2);
+}
+
+.cart-qty-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #F3EBDD;
+  padding: 0 8px;
+}
+
+.cart-drawer-footer {
+  padding: 1.5rem 1.75rem;
+  background: #100A07;
+  border-top: 1px solid rgba(196, 154, 69, 0.25);
+}
+
+.cart-summary-line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(243, 235, 221, 0.8);
+}
+
+.cart-summary-line.total-line {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(196, 154, 69, 0.3);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #D6B878;
+}
+
+.btn-checkout-drawer {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.95rem;
+  background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+  color: #100A07;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.btn-checkout-drawer:hover {
+  box-shadow: 0 0 25px rgba(214, 184, 120, 0.5);
+  transform: translateY(-2px);
+  color: #100A07;
+}
+
+/* --------------------------------------------------------------------------
+   3. PWA INSTALLATION PROMPT BANNER
+   -------------------------------------------------------------------------- */
+.pwa-install-banner {
+  position: fixed;
+  bottom: 96px;
+  left: 24px;
+  max-width: 380px;
+  background: rgba(24, 13, 8, 0.96);
+  border: 1px solid rgba(196, 154, 69, 0.5);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  z-index: 998;
+  display: none;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.pwa-banner-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.pwa-banner-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid #C49A45;
+}
+
+.pwa-banner-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #F3EBDD;
+  margin: 0;
+}
+
+.pwa-banner-text {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(243, 235, 221, 0.75);
+  margin-bottom: 1rem;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-pwa-install {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+  color: #100A07;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-pwa-dismiss {
+  padding: 0.6rem 0.8rem;
+  background: transparent;
+  color: rgba(243, 235, 221, 0.6);
+  border: 1px solid rgba(196, 154, 69, 0.3);
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.btn-pwa-dismiss:hover {
+  color: #F3EBDD;
+  border-color: #D6B878;
+}
+
+/* --------------------------------------------------------------------------
+   4. LUXURY DISH MODAL & CUSTOMIZATION
+   -------------------------------------------------------------------------- */
+.dish-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+}
+
+.dish-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dish-modal {
+  background: #180D08;
+  border: 1px solid rgba(196, 154, 69, 0.4);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.dish-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(16, 10, 7, 0.8);
+  border: 1px solid rgba(196, 154, 69, 0.4);
+  color: #D6B878;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s ease;
+}
+
+.dish-modal-close:hover {
+  transform: rotate(90deg) scale(1.08);
+  color: #FFFFFF;
+}
+
+.dish-modal-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(196, 154, 69, 0.3);
+}
+
+.dish-modal-content {
+  padding: 1.75rem;
+}
+
+.dish-modal-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.dish-modal-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #F3EBDD;
+  margin: 0;
+}
+
+.dish-modal-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #D6B878;
+  white-space: nowrap;
+}
+
+.dish-modal-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 3px 9px;
+  border-radius: 3px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-chef {
+  background: rgba(196, 154, 69, 0.15);
+  color: #D6B878;
+  border: 1px solid #C49A45;
+}
+
+.badge-diet {
+  background: rgba(76, 175, 80, 0.15);
+  color: #81C784;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.badge-allergen {
+  background: rgba(229, 57, 53, 0.12);
+  color: #EF9A9A;
+  border: 1px solid rgba(229, 57, 53, 0.35);
+}
+
+.dish-modal-desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(243, 235, 221, 0.85);
+  margin-bottom: 1.5rem;
+}
+
+.dish-option-group {
+  margin-bottom: 1.25rem;
+  background: rgba(16, 10, 7, 0.6);
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid rgba(196, 154, 69, 0.2);
+}
+
+.dish-option-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #D6B878;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.dish-option-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dish-choice-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  color: #F3EBDD;
+}
+
+.dish-choice-item input[type="radio"] {
+  accent-color: #C49A45;
+  width: 16px;
+  height: 16px;
+}
+
+.dish-modal-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(196, 154, 69, 0.25);
+  margin-top: 1rem;
+}
+
+.btn-add-modal {
+  flex: 1;
+  padding: 0.9rem 1.5rem;
+  background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+  color: #100A07;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-add-modal:hover {
+  box-shadow: 0 0 25px rgba(214, 184, 120, 0.45);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   5. NAVBAR APP ADDITIONS
+   -------------------------------------------------------------------------- */
+.nav-app-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-cart-trigger {
+  position: relative;
+  background: transparent;
+  border: 1px solid rgba(196, 154, 69, 0.4);
+  border-radius: 4px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D6B878;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-cart-trigger:hover {
+  border-color: #D6B878;
+  background: rgba(196, 154, 69, 0.12);
+  color: #FFFFFF;
+}
+
+.nav-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgba(196, 154, 69, 0.4);
+  border-radius: 4px;
+  color: #F3EBDD;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.nav-auth-btn:hover {
+  border-color: #D6B878;
+  color: #D6B878;
+  background: rgba(196, 154, 69, 0.1);
+}
+
+@media (max-width: 768px) {
+  .floating-actions-container {
+    bottom: 18px;
+    right: 18px;
+  }
+  .pwa-install-banner {
+    left: 14px;
+    right: 14px;
+    bottom: 84px;
+    max-width: none;
+  }
+}

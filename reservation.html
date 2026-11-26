@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table — Zee Eatery | Italy Fine Dining</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#100A07">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/luxury-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <style>
+    .res-page-hero {
+      position: relative;
+      padding: calc(var(--navbar-height) + 4rem) 1.5rem 5rem;
+      background: radial-gradient(circle at 50% 20%, #24130C 0%, #100A07 100%);
+      text-align: center;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.25);
+    }
+    .res-card-wrapper {
+      max-width: 820px;
+      margin: -2.5rem auto 5rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+    .res-form-card {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.4);
+      border-radius: 10px;
+      padding: 2.75rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .res-policy-notice {
+      background: rgba(16, 10, 7, 0.7);
+      border-left: 3px solid #C49A45;
+      padding: 1rem 1.25rem;
+      font-size: 0.85rem;
+      color: rgba(243, 235, 221, 0.8);
+      margin-top: 1.5rem;
+      border-radius: 4px;
+    }
+    @media (max-width: 768px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .res-form-card { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body class="bg-espresso">
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-symbol">Z</div>
+        <div class="logo-text-group">
+          <span class="logo-title">ZEE EATERY</span>
+          <span class="logo-sub">ITALIA &bull; FINE DINING</span>
+        </div>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="menu.html" class="nav-link">Our Menu</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="nav-auth-btn nav-auth-link">Sign In</a>
+        <a href="reservation.html" class="btn btn-gold btn-sm active">Reserve a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="res-page-hero">
+    <div style="font-family:'Montserrat',sans-serif; font-size:0.75rem; letter-spacing:0.25em; text-transform:uppercase; color:#C49A45; margin-bottom:0.75rem;">
+      Exclusive Salon & Terrace Bookings
+    </div>
+    <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,5vw,3.6rem); color:#F3EBDD; margin-bottom:1rem;">
+      Reserve Your Table at Zee Eatery
+    </h1>
+    <p style="font-family:'Manrope',sans-serif; font-size:1.05rem; max-width:580px; margin:0 auto; color:rgba(243,235,221,0.8); line-height:1.7;">
+      Immerse in refined Italian hospitality, candlelight tablescapes, and tailored multi-course tasting menus in Italy.
+    </p>
+  </section>
+
+  <div class="res-card-wrapper">
+    <div class="res-form-card" id="reservationCardContainer">
+      <form id="reservationForm" onsubmit="handleReservationSubmit(event)">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:#F3EBDD; margin-bottom:1.5rem; border-bottom:1px solid rgba(196,154,69,0.2); padding-bottom:0.75rem;">
+          Guest & Dining Particulars
+        </h3>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="resFullName">Full Name *</label>
+            <input type="text" id="resFullName" class="form-input" placeholder="e.g. Dolly Ziba" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="resPhone">Telephone Contact *</label>
+            <input type="tel" id="resPhone" class="form-input" placeholder="09129129572" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="resEmail">Email Address (for confirmation) *</label>
+            <input type="email" id="resEmail" class="form-input" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="resGuests">Number of Guests *</label>
+            <select id="resGuests" class="form-select" required>
+              <option value="1">1 Guest (Intimate Tasting)</option>
+              <option value="2" selected>2 Guests (Dinner for Two)</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests (Executive Table)</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests (Salon Table)</option>
+              <option value="8">8 Guests (Private Dining)</option>
+              <option value="10">10 Guests (Chef's Tasting Suite)</option>
+              <option value="12">12+ Guests (Celebration Banquet)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="resDate">Preferred Dining Date *</label>
+            <input type="date" id="resDate" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="resTime">Preferred Service Time *</label>
+            <select id="resTime" class="form-select" required>
+              <optgroup label="Lunch Service">
+                <option value="12:00">12:00 PM</option>
+                <option value="12:30">12:30 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="13:30">1:30 PM</option>
+                <option value="14:00">2:00 PM</option>
+              </optgroup>
+              <optgroup label="Dinner Service">
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00" selected>8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+                <option value="21:30">9:30 PM</option>
+                <option value="22:00">10:00 PM</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="resOccasion">Dining Occasion</label>
+          <select id="resOccasion" class="form-select">
+            <option value="Romantic Dining">Romantic Evening / Date</option>
+            <option value="Anniversary">Anniversary Celebration</option>
+            <option value="Birthday">Birthday Gathering</option>
+            <option value="Business Dinner">Business / Executive Meeting</option>
+            <option value="Family Dinner">Family Reunion</option>
+            <option value="Sommelier Tasting">Sommelier Wine Pairing Experience</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="resNotes">Special Dietary Preferences & Seating Requests</label>
+          <textarea id="resNotes" class="form-textarea" rows="3" placeholder="e.g. Garden terrace view requested, seafood allergy in party, celebration champagne on arrival..."></textarea>
+        </div>
+
+        <div class="res-policy-notice">
+          <strong>Reservation Policy:</strong> We hold reserved tables for 20 minutes past the booking time. For groups of 8 or more, our restaurant maître d' will personally reach out to confirm your tasting menu preferences.
+        </div>
+
+        <button type="submit" id="btnSubmitRes" class="btn btn-gold btn-lg" style="width:100%; margin-top:1.75rem;">
+          Confirm Reservation Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <div class="footer-brand"><div class="logo-symbol">Z</div><span class="logo-title">ZEE EATERY</span></div>
+        <p class="footer-desc">Italian and international fine-dining destination in Italy.</p>
+      </div>
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading">Direct Concierge</h4>
+        <div class="footer-contact-item"><span>Phone:</span> <a href="tel:09129129572">09129129572</a></div>
+        <div class="footer-contact-item"><span>Email:</span> <a href="mailto:dollyziba@gmail.com">dollyziba@gmail.com</a></div>
+        <div class="footer-contact-item"><span>Location:</span> <span>Italy</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set minimum date to today
+      const dateInput = document.getElementById('resDate');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+      dateInput.value = today;
+
+      // Pre-fill user data if logged in
+      const user = ZeeAuth.getUser();
+      if (user) {
+        document.getElementById('resFullName').value = user.fullName || '';
+        document.getElementById('resEmail').value = user.email || '';
+        document.getElementById('resPhone').value = user.phone || '';
+      }
+    });
+
+    window.handleReservationSubmit = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitRes');
+      btn.disabled = true;
+      btn.textContent = 'Submitting Request...';
+
+      const payload = {
+        fullName: document.getElementById('resFullName').value,
+        phone: document.getElementById('resPhone').value,
+        email: document.getElementById('resEmail').value,
+        guests: document.getElementById('resGuests').value,
+        date: document.getElementById('resDate').value,
+        time: document.getElementById('resTime').value,
+        occasion: document.getElementById('resOccasion').value,
+        specialRequests: document.getElementById('resNotes').value
+      };
+
+      try {
+        const token = ZeeAuth.getToken();
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const res = await fetch('/api/reservations', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          alert('Reservation error: ' + (data.error || 'Failed to submit.'));
+          btn.disabled = false;
+          btn.textContent = 'Confirm Reservation Request';
+          return;
+        }
+
+        const resv = data.reservation;
+        document.getElementById('reservationCardContainer').innerHTML = `
+          <div style="text-align:center; padding: 2rem 1rem;">
+            <div style="width:64px; height:64px; border-radius:50%; background:rgba(196,154,69,0.15); border:1px solid #C49A45; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; color:#D6B878;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div style="font-family:'Montserrat',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#C49A45; margin-bottom:0.5rem;">
+              Booking Reference: ${resv.reference}
+            </div>
+            <h2 style="font-family:'Cormorant Garamond',serif; font-size:2.2rem; color:#F3EBDD; margin-bottom:1rem;">
+              Reservation Request Received
+            </h2>
+            <p style="color:rgba(243,235,221,0.85); max-width:540px; margin:0 auto 2rem; line-height:1.7;">
+              Thank you, <strong>${resv.fullName}</strong>. Your table request for <strong>${resv.guests} guests</strong> on <strong>${resv.date}</strong> at <strong>${resv.time}</strong> has been forwarded to our restaurant reception.
+            </p>
+            <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+              <a href="menu.html" class="btn btn-gold btn-md">Explore Menu</a>
+              <a href="account.html" class="btn btn-outline btn-md">View in Account</a>
+            </div>
+          </div>
+        `;
+
+      } catch (err) {
+        alert('Failed to connect to restaurant server: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = 'Confirm Reservation Request';
+      }
+    };
+  </script>
+</body>
+</html>

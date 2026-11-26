@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu & Online Ordering — Zee Eatery | Italy</title>
+  <meta name="description" content="Explore our authentic Italian & international fine-dining menu. Order takeaway or delivery directly with Zee Eatery in Italy.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#100A07">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap">
+
+  <!-- Core Luxury Stylesheets -->
+  <link rel="stylesheet" href="css/luxury-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <style>
+    .menu-hero {
+      position: relative;
+      padding: calc(var(--navbar-height) + 3.5rem) 1.5rem 4rem;
+      background: radial-gradient(circle at 50% 30%, #24130C 0%, #100A07 100%);
+      text-align: center;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.25);
+    }
+    .menu-hero-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C49A45;
+      margin-bottom: 0.85rem;
+    }
+    .menu-hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: #F3EBDD;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .menu-hero-sub {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      color: rgba(243, 235, 221, 0.8);
+      line-height: 1.7;
+    }
+    
+    /* Search & Filter Bar */
+    .menu-controls {
+      max-width: 1200px;
+      margin: -1.75rem auto 2.5rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 20;
+    }
+    .menu-search-wrapper {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.4);
+      border-radius: 8px;
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      margin-bottom: 1.5rem;
+    }
+    .menu-search-input {
+      background: transparent;
+      border: none;
+      color: #F3EBDD;
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+    }
+    .menu-search-input::placeholder {
+      color: rgba(243, 235, 221, 0.45);
+    }
+
+    /* Category Navigation Tabs */
+    .category-nav-bar {
+      display: flex;
+      gap: 0.65rem;
+      overflow-x: auto;
+      padding: 0.5rem 0.25rem 1rem;
+      scrollbar-width: none;
+    }
+    .category-nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-pill {
+      background: rgba(36, 19, 12, 0.7);
+      border: 1px solid rgba(196, 154, 69, 0.3);
+      color: #F3EBDD;
+      padding: 0.65rem 1.25rem;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+      color: #100A07;
+      border-color: #D6B878;
+      box-shadow: 0 0 15px rgba(214, 184, 120, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Dietary Tag Filter Bar */
+    .dietary-nav-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .diet-pill {
+      background: transparent;
+      border: 1px solid rgba(196, 154, 69, 0.25);
+      color: rgba(243, 235, 221, 0.7);
+      padding: 0.35rem 0.85rem;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .diet-pill.active, .diet-pill:hover {
+      border-color: #C49A45;
+      color: #D6B878;
+      background: rgba(196, 154, 69, 0.1);
+    }
+
+    /* Menu Grid & Dish Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+    }
+    .dish-card {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.28);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      position: relative;
+    }
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border-color: rgba(196, 154, 69, 0.6);
+    }
+    .dish-card-img-wrapper {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .dish-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .dish-card:hover .dish-card-img {
+      transform: scale(1.06);
+    }
+    .dish-card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .dish-card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .dish-card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+    .dish-card-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #F3EBDD;
+      margin: 0;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .dish-card-name:hover {
+      color: #D6B878;
+    }
+    .dish-card-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #D6B878;
+      white-space: nowrap;
+    }
+    .dish-card-desc {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(243, 235, 221, 0.75);
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+    .dish-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(196, 154, 69, 0.15);
+    }
+    .btn-customize {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #C49A45;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s ease;
+    }
+    .btn-customize:hover {
+      color: #D6B878;
+    }
+    .btn-add-card {
+      padding: 0.55rem 1.15rem;
+      background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+      color: #100A07;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s ease;
+    }
+    .btn-add-card:hover {
+      box-shadow: 0 0 18px rgba(214, 184, 120, 0.45);
+      transform: translateY(-2px);
+    }
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      color: rgba(243, 235, 221, 0.6);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+    }
+  </style>
+</head>
+<body class="bg-espresso">
+
+  <!-- ========================================================================
+       NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Zee Eatery Home">
+        <div class="logo-symbol">Z</div>
+        <div class="logo-text-group">
+          <span class="logo-title">ZEE EATERY</span>
+          <span class="logo-sub">ITALIA &bull; FINE DINING</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="menu.html" class="nav-link active">Our Menu</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-cart-trigger" onclick="ZeeCart.openDrawer()" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge-count" style="display:none;">0</span>
+        </button>
+
+        <a href="auth.html" class="nav-auth-btn nav-auth-link">Sign In</a>
+        <a href="reservation.html" class="btn btn-gold btn-sm">Reserve a Table</a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
+      <a href="services.html" class="mobile-nav-link">Our Services</a>
+      <a href="menu.html" class="mobile-nav-link active">Our Menu / Order Food</a>
+      <a href="gallery.html" class="mobile-nav-link">Gallery</a>
+      <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+      <a href="cart.html" class="mobile-nav-link">Cart</a>
+      <a href="track.html" class="mobile-nav-link">Track Order</a>
+      <a href="auth.html" class="mobile-nav-link nav-auth-link">Sign In / My Account</a>
+    </nav>
+    <a href="reservation.html" class="btn btn-gold btn-lg">Reserve a Table</a>
+  </div>
+
+  <!-- ========================================================================
+       HERO BANNER
+       ======================================================================== -->
+  <section class="menu-hero">
+    <div class="menu-hero-tag">Italian & International Haute Cuisine</div>
+    <h1 class="menu-hero-title">Culinary Masterpieces & Online Ordering</h1>
+    <p class="menu-hero-sub">
+      From slow-fermented Neapolitan pizzas and handcrafted pasta to prime steaks, charcoal seafood, and royal biryanis. All dishes are prepared fresh to order in Italy.
+    </p>
+  </section>
+
+  <!-- ========================================================================
+       MENU CONTROLS (SEARCH & CATEGORIES)
+       ======================================================================== -->
+  <div class="menu-controls">
+    <div class="menu-search-wrapper">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6B878" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="menuSearchInput" class="menu-search-input" placeholder="Search dishes by name, ingredients, or flavors...">
+    </div>
+
+    <!-- Category Pills -->
+    <div class="category-nav-bar" id="categoryNavBar">
+      <button class="cat-pill active" data-category="all">All Dishes</button>
+      <!-- Injected dynamically via JS from API -->
+    </div>
+
+    <!-- Dietary Filter Pills -->
+    <div class="dietary-nav-bar" id="dietaryNavBar">
+      <button class="diet-pill active" data-diet="all">All Dietary</button>
+      <button class="diet-pill" data-diet="Chef Special">Chef's Special</button>
+      <button class="diet-pill" data-diet="Vegetarian">Vegetarian</button>
+      <button class="diet-pill" data-diet="Halal">Halal</button>
+      <button class="diet-pill" data-diet="Gluten-Free">Gluten-Free</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DISHES GRID
+       ======================================================================== -->
+  <div class="menu-grid" id="dishesGrid">
+    <!-- Populated dynamically via JS -->
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <div class="footer-brand">
+          <div class="logo-symbol">Z</div>
+          <span class="logo-title">ZEE EATERY</span>
+        </div>
+        <p class="footer-desc">
+          Italian and international fine-dining destination in Italy. Delivering culinary devotion directly to your table or doorstep.
+        </p>
+      </div>
+
+      <div class="footer-col links-col">
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Our Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col hours-col">
+        <h4 class="footer-heading">Dining & Delivery Hours</h4>
+        <div class="footer-hours">
+          <div class="hours-row"><span>Mon – Fri Lunch</span><span>12:00 PM – 3:30 PM</span></div>
+          <div class="hours-row"><span>Mon – Fri Dinner</span><span>6:30 PM – 11:30 PM</span></div>
+          <div class="hours-row"><span>Sat – Sun All Day</span><span>12:00 PM – Midnight</span></div>
+        </div>
+      </div>
+
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading">Direct Contact</h4>
+        <div class="footer-contact-item">
+          <span>Telephone:</span>
+          <a href="tel:09129129572">09129129572</a>
+        </div>
+        <div class="footer-contact-item">
+          <span>Email:</span>
+          <a href="mailto:dollyziba@gmail.com">dollyziba@gmail.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <span>Location:</span>
+          <span>Italy</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <div>&copy; <span class="current-year"></span> Zee Eatery. All rights reserved.</div>
+        <div class="footer-credit">Italian & International Gastronomy</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      let allCategories = [];
+      let allDishes = [];
+      let activeCategory = 'all';
+      let activeDiet = 'all';
+      let searchQuery = '';
+
+      const dishesGrid = document.getElementById('dishesGrid');
+      const catBar = document.getElementById('categoryNavBar');
+      const searchInput = document.getElementById('menuSearchInput');
+      const dietBar = document.getElementById('dietaryNavBar');
+
+      // Fetch Menu & Categories from API
+      try {
+        const res = await fetch('/api/menu');
+        const data = await res.json();
+        if (data.success) {
+          allCategories = data.categories;
+          allDishes = data.items;
+          window.__zeeMenuData = data;
+          renderCategoryTabs();
+          renderDishes();
+        }
+      } catch (err) {
+        console.error('Failed to load menu API, falling back to local dataset:', err);
+      }
+
+      function renderCategoryTabs() {
+        allCategories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.className = 'cat-pill';
+          btn.dataset.category = cat.id;
+          btn.textContent = cat.name;
+          catBar.appendChild(btn);
+        });
+      }
+
+      function renderDishes() {
+        const filtered = allDishes.filter(dish => {
+          const matchesCat = (activeCategory === 'all' || dish.categoryId === activeCategory);
+          const matchesDiet = (activeDiet === 'all' || (dish.dietary && dish.dietary.some(d => d.includes(activeDiet))));
+          const matchesSearch = !searchQuery || 
+            dish.name.toLowerCase().includes(searchQuery) || 
+            (dish.description && dish.description.toLowerCase().includes(searchQuery));
+          return matchesCat && matchesDiet && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          dishesGrid.innerHTML = `
+            <div class="no-results">
+              <p>No culinary selections match your current search.</p>
+              <button class="btn btn-gold btn-sm" onclick="resetFilters()">View Full Menu</button>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        filtered.forEach(dish => {
+          let badgesHtml = '';
+          if (dish.dietary) {
+            dish.dietary.forEach(d => {
+              badgesHtml += `<span class="badge-tag ${d.includes('Chef') ? 'badge-chef' : 'badge-diet'}">${d}</span>`;
+            });
+          }
+
+          html += `
+            <div class="dish-card">
+              <div class="dish-card-img-wrapper" onclick="openDishModal('${dish.id}')">
+                <img src="${dish.image}" alt="${dish.name}" class="dish-card-img" onerror="this.src='assets/images/home-signature-pasta.jpg'">
+                <div class="dish-card-badges">${badgesHtml}</div>
+              </div>
+              <div class="dish-card-body">
+                <div class="dish-card-title-row">
+                  <h3 class="dish-card-name" onclick="openDishModal('${dish.id}')">${dish.name}</h3>
+                  <div class="dish-card-price">€${Number(dish.price).toFixed(2)}</div>
+                </div>
+                <p class="dish-card-desc">${dish.description || ''}</p>
+                <div class="dish-card-footer">
+                  <button class="btn-customize" onclick="openDishModal('${dish.id}')">
+                    ${dish.options && dish.options.length ? 'Customize & Details' : 'Details'}
+                  </button>
+                  <button class="btn-add-card" onclick="openDishModal('${dish.id}')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        dishesGrid.innerHTML = html;
+      }
+
+      window.resetFilters = function() {
+        activeCategory = 'all';
+        activeDiet = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p.dataset.category === 'all'));
+        document.querySelectorAll('.diet-pill').forEach(p => p.classList.toggle('active', p.dataset.diet === 'all'));
+        renderDishes();
+      };
+
+      // Category tab click
+      catBar.addEventListener('click', (e) => {
+        if (e.target.classList.contains('cat-pill')) {
+          document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+          e.target.classList.add('active');
+          activeCategory = e.target.dataset.category;
+          renderDishes();
+        }
+      });
+
+      // Dietary tag click
+      dietBar.addEventListener('click', (e) => {
+        if (e.target.classList.contains('diet-pill')) {
+          document.querySelectorAll('.diet-pill').forEach(p => p.classList.remove('active'));
+          e.target.classList.add('active');
+          activeDiet = e.target.dataset.diet;
+          renderDishes();
+        }
+      });
+
+      // Search input
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderDishes();
+      });
+    });
+  </script>
+</body>
+</html>

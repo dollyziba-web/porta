@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Order Tracking — Zee Eatery | Italy</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#100A07">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/luxury-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <style>
+    .track-section {
+      padding: calc(var(--navbar-height) + 3.5rem) 1.5rem 5rem;
+      max-width: 860px;
+      margin: 0 auto;
+      min-height: 80vh;
+    }
+    .track-search-card {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: 8px;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .track-input {
+      flex: 1;
+      padding: 0.85rem 1.25rem;
+      background: #100A07;
+      border: 1px solid rgba(196, 154, 69, 0.4);
+      border-radius: 4px;
+      color: #F3EBDD;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      outline: none;
+    }
+    .track-input:focus {
+      border-color: #D6B878;
+    }
+    .track-card {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: 8px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .track-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.2);
+      margin-bottom: 2rem;
+    }
+    .track-ref {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #D6B878;
+      letter-spacing: 0.08em;
+    }
+    .track-date {
+      font-size: 0.85rem;
+      color: rgba(243, 235, 221, 0.65);
+      margin-top: 4px;
+    }
+
+    /* Timeline Stepper */
+    .timeline-stepper {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 2.5rem 0 3.5rem;
+    }
+    .timeline-stepper::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      right: 30px;
+      height: 2px;
+      background: rgba(196, 154, 69, 0.25);
+      z-index: 1;
+    }
+    .timeline-step {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .step-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #100A07;
+      border: 2px solid rgba(196, 154, 69, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(243, 235, 221, 0.4);
+      margin-bottom: 0.75rem;
+      transition: all 0.3s ease;
+    }
+    .timeline-step.completed .step-circle {
+      background: #C49A45;
+      border-color: #D6B878;
+      color: #100A07;
+      box-shadow: 0 0 15px rgba(214, 184, 120, 0.4);
+    }
+    .timeline-step.active .step-circle {
+      background: #100A07;
+      border-color: #D6B878;
+      color: #D6B878;
+      box-shadow: 0 0 20px rgba(214, 184, 120, 0.6);
+      transform: scale(1.15);
+    }
+    .step-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(243, 235, 221, 0.55);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      max-width: 120px;
+    }
+    .timeline-step.completed .step-label,
+    .timeline-step.active .step-label {
+      color: #F3EBDD;
+    }
+    .timeline-step.active .step-label {
+      color: #D6B878;
+    }
+
+    .order-details-box {
+      background: #100A07;
+      border: 1px solid rgba(196, 154, 69, 0.2);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 600px) {
+      .timeline-stepper {
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-left: 1.5rem;
+      }
+      .timeline-stepper::before {
+        top: 20px;
+        bottom: 20px;
+        left: 20px;
+        width: 2px;
+        height: auto;
+      }
+      .timeline-step {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        text-align: left;
+      }
+      .step-label { max-width: none; }
+    }
+  </style>
+</head>
+<body class="bg-espresso">
+
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-symbol">Z</div>
+        <div class="logo-text-group">
+          <span class="logo-title">ZEE EATERY</span>
+          <span class="logo-sub">ITALIA &bull; FINE DINING</span>
+        </div>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Our Menu</a>
+        <a href="track.html" class="nav-link active">Track Order</a>
+        <a href="reservation.html" class="nav-link">Reserve a Table</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="nav-auth-btn nav-auth-link">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="track-section">
+    <div style="text-align:center; margin-bottom: 2rem;">
+      <div style="font-family:'Montserrat',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#C49A45;">Real-Time Status</div>
+      <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,4vw,3.2rem); color:#F3EBDD; margin-top:0.4rem;">Track Your Dining Order</h1>
+    </div>
+
+    <!-- Search / Lookup Bar -->
+    <form class="track-search-card" onsubmit="lookupOrder(event)">
+      <input type="text" id="trackInput" class="track-input" placeholder="Enter Order Reference (e.g. ZEE-ORD-...)" required>
+      <button type="submit" class="btn btn-gold btn-sm">Track Order</button>
+    </form>
+
+    <div id="trackResultContainer">
+      <!-- Injected dynamically via JS -->
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const ref = urlParams.get('ref');
+      if (ref) {
+        document.getElementById('trackInput').value = ref;
+        fetchOrder(ref);
+      }
+    });
+
+    window.lookupOrder = function(e) {
+      e.preventDefault();
+      const ref = document.getElementById('trackInput').value.trim();
+      if (ref) fetchOrder(ref);
+    };
+
+    async function fetchOrder(ref) {
+      const container = document.getElementById('trackResultContainer');
+      container.innerHTML = '<div style="text-align:center; color:#D6B878; padding:3rem;">Retrieving order details from restaurant kitchen...</div>';
+
+      try {
+        const res = await fetch(`/api/orders/track/${encodeURIComponent(ref)}`);
+        const data = await res.json();
+
+        if (!data.success) {
+          container.innerHTML = `
+            <div class="track-card" style="text-align:center;">
+              <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:#F3EBDD; margin-bottom:0.75rem;">Order Not Found</h3>
+              <p style="color:rgba(243,235,221,0.7); max-width:440px; margin:0 auto 1.5rem;">Please verify the exact reference number on your confirmation (e.g. ZEE-ORD-...).</p>
+            </div>
+          `;
+          return;
+        }
+
+        renderTrackingView(data.order);
+
+      } catch (err) {
+        container.innerHTML = `<div class="track-card" style="text-align:center; color:#E53935;">Error connecting to server: ${err.message}</div>`;
+      }
+    }
+
+    function renderTrackingView(order) {
+      const container = document.getElementById('trackResultContainer');
+      const isDelivery = order.orderType === 'delivery';
+
+      // Lifecycle stages
+      const stages = isDelivery ? [
+        { key: 'received', label: 'Order Received' },
+        { key: 'confirmed', label: 'Confirmed' },
+        { key: 'preparing', label: 'In Kitchen' },
+        { key: 'out_for_delivery', label: 'Out for Delivery' },
+        { key: 'delivered', label: 'Delivered' }
+      ] : [
+        { key: 'received', label: 'Order Received' },
+        { key: 'confirmed', label: 'Confirmed' },
+        { key: 'preparing', label: 'In Kitchen' },
+        { key: 'ready', label: 'Ready for Pickup' },
+        { key: 'collected', label: 'Collected' }
+      ];
+
+      const stageKeys = stages.map(s => s.key);
+      const currentIndex = stageKeys.indexOf(order.status);
+
+      let stepsHtml = '';
+      stages.forEach((stage, idx) => {
+        let cls = '';
+        if (order.status === 'cancelled') {
+          cls = (idx === 0) ? 'completed' : '';
+        } else if (idx < currentIndex) {
+          cls = 'completed';
+        } else if (idx === currentIndex) {
+          cls = 'active';
+        }
+        stepsHtml += `
+          <div class="timeline-step ${cls}">
+            <div class="step-circle">
+              ${idx < currentIndex ? '✓' : (idx + 1)}
+            </div>
+            <div class="step-label">${stage.label}</div>
+          </div>
+        `;
+      });
+
+      let itemsHtml = '';
+      (order.items || []).forEach(item => {
+        itemsHtml += `
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-family:'Manrope',sans-serif; font-size:0.9rem;">
+            <span>${item.quantity}× ${item.name} ${(item.options && item.options.length ? `(${item.options.join(', ')})` : '')}</span>
+            <span style="font-weight:600; color:#D6B878;">€${item.subtotal.toFixed(2)}</span>
+          </div>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="track-card">
+          <div class="track-header-row">
+            <div>
+              <div class="track-ref">${order.reference}</div>
+              <div class="track-date">Placed: ${new Date(order.createdAt).toLocaleString()}</div>
+            </div>
+            <div>
+              <span class="badge-tag ${order.status === 'cancelled' ? 'badge-allergen' : 'badge-chef'}" style="font-size:0.85rem; padding:6px 14px;">
+                Status: ${order.status.replace(/_/g, ' ').toUpperCase()}
+              </span>
+            </div>
+          </div>
+
+          <div class="timeline-stepper">
+            ${stepsHtml}
+          </div>
+
+          <div class="order-details-box">
+            <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:#F3EBDD; margin-bottom:1rem; border-bottom:1px solid rgba(196,154,69,0.2); padding-bottom:0.5rem;">Order Particulars</h4>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; font-size:0.85rem;">
+              <div>
+                <strong style="color:#C49A45;">Customer:</strong> ${order.customerName}<br>
+                <strong style="color:#C49A45;">Contact:</strong> ${order.customerPhone}
+              </div>
+              <div>
+                <strong style="color:#C49A45;">Fulfillment:</strong> ${order.orderType === 'delivery' ? 'Gourmet Delivery' : 'Restaurant Collection'}<br>
+                <strong style="color:#C49A45;">Payment:</strong> ${order.paymentMethod.toUpperCase()} (${order.paymentStatus.toUpperCase()})
+              </div>
+            </div>
+
+            ${order.deliveryAddress ? `
+              <div style="margin-bottom:1.25rem; font-size:0.85rem; color:rgba(243,235,221,0.8);">
+                <strong style="color:#C49A45;">Destination:</strong> ${order.deliveryAddress.street}, ${order.deliveryAddress.city} (${order.deliveryAddress.postalCode})
+              </div>
+            ` : ''}
+
+            <div style="border-top:1px dashed rgba(196,154,69,0.2); padding-top:1rem; margin-top:1rem;">
+              <h5 style="color:#D6B878; font-family:'Montserrat',sans-serif; font-size:0.75rem; text-transform:uppercase; margin-bottom:0.75rem;">Selected Culinary Items</h5>
+              ${itemsHtml}
+              <div style="display:flex; justify-content:space-between; margin-top:1rem; padding-top:0.75rem; border-top:1px solid rgba(196,154,69,0.3); font-family:'Montserrat',sans-serif; font-size:1.15rem; font-weight:700; color:#D6B878;">
+                <span>Total Paid / Due</span>
+                <span>€${order.total.toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

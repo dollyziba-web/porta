@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Payment — Zee Eatery | Italy</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#100A07">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/luxury-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <style>
+    .checkout-page-section {
+      padding: calc(var(--navbar-height) + 3rem) 1.5rem 5rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .checkout-card {
+      background: #180D08;
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: 8px;
+      padding: 2.25rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      margin-bottom: 2rem;
+    }
+    .checkout-sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #F3EBDD;
+      margin: 0 0 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .checkout-sec-title svg {
+      color: #D6B878;
+    }
+    .order-type-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .type-tab-btn {
+      flex: 1;
+      padding: 1rem;
+      background: #100A07;
+      border: 1px solid rgba(196, 154, 69, 0.3);
+      border-radius: 6px;
+      color: #F3EBDD;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .type-tab-btn.active {
+      border-color: #D6B878;
+      background: rgba(196, 154, 69, 0.15);
+      color: #D6B878;
+      box-shadow: 0 0 15px rgba(214, 184, 120, 0.25);
+    }
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #D6B878;
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #100A07;
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: 4px;
+      color: #F3EBDD;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #D6B878;
+      box-shadow: 0 0 10px rgba(214, 184, 120, 0.2);
+    }
+    .payment-option-card {
+      border: 1px solid rgba(196, 154, 69, 0.3);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      background: #100A07;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .payment-option-card.selected {
+      border-color: #D6B878;
+      background: rgba(196, 154, 69, 0.12);
+    }
+    .payment-option-card input[type="radio"] {
+      accent-color: #C49A45;
+      width: 18px;
+      height: 18px;
+    }
+    .card-fields-box {
+      margin-top: 1rem;
+      padding: 1.25rem;
+      background: rgba(16, 10, 7, 0.8);
+      border: 1px dashed rgba(196, 154, 69, 0.35);
+      border-radius: 6px;
+      display: none;
+    }
+    .order-summary-sidebar {
+      position: sticky;
+      top: calc(var(--navbar-height) + 1.5rem);
+    }
+    .summary-item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.12);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+    }
+    .summary-item-name {
+      color: #F3EBDD;
+      font-weight: 500;
+    }
+    .summary-item-qty {
+      color: #C49A45;
+      font-size: 0.8rem;
+    }
+    .btn-submit-order {
+      width: 100%;
+      padding: 1.1rem;
+      background: linear-gradient(135deg, #D6B878 0%, #C49A45 100%);
+      color: #100A07;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .btn-submit-order:hover {
+      box-shadow: 0 0 30px rgba(214, 184, 120, 0.55);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 900px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+      .form-group-row { grid-template-columns: 1fr; }
+      .order-summary-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body class="bg-espresso">
+
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Zee Eatery Home">
+        <div class="logo-symbol">Z</div>
+        <div class="logo-text-group">
+          <span class="logo-title">ZEE EATERY</span>
+          <span class="logo-sub">ITALIA &bull; FINE DINING</span>
+        </div>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Our Menu</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="reservation.html" class="nav-link">Reserve a Table</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="nav-auth-btn nav-auth-link">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-page-section">
+    <div style="text-align:center; margin-bottom: 2.5rem;">
+      <div style="font-family:'Montserrat',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#C49A45;">Gourmet Checkout</div>
+      <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,4vw,3.2rem); color:#F3EBDD; margin-top:0.4rem;">Finalize Your Dining Order</h1>
+    </div>
+
+    <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+      <div class="checkout-grid">
+        <!-- Main Form Column -->
+        <div>
+          <!-- 1. Order Type Selection -->
+          <div class="checkout-card">
+            <h2 class="checkout-sec-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              1. Fulfillment Method
+            </h2>
+
+            <div class="order-type-tabs">
+              <button type="button" class="type-tab-btn active" id="tabDelivery" onclick="setOrderType('delivery')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                Gourmet Delivery
+              </button>
+              <button type="button" class="type-tab-btn" id="tabPickup" onclick="setOrderType('pickup')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                Restaurant Collection
+              </button>
+            </div>
+
+            <!-- Delivery Details Box -->
+            <div id="deliveryDetailsBox">
+              <div class="form-group">
+                <label class="form-label" for="deliveryZone">Delivery Zone (Italy) *</label>
+                <select id="deliveryZone" class="form-select" onchange="updateDeliveryZoneCalculation()" required>
+                  <option value="">Select your delivery district...</option>
+                </select>
+              </div>
+
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label class="form-label" for="streetAddress">Street Address *</label>
+                  <input type="text" id="streetAddress" class="form-input" placeholder="e.g. Corso Vittorio Emanuele II, 142" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="apartmentSuite">Building / Suite / Intercom</label>
+                  <input type="text" id="apartmentSuite" class="form-input" placeholder="e.g. Scala B, Piano 3, Int. 8">
+                </div>
+              </div>
+
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label class="form-label" for="cityInput">City *</label>
+                  <input type="text" id="cityInput" class="form-input" value="Rome" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="postalCode">Postal Code *</label>
+                  <input type="text" id="postalCode" class="form-input" placeholder="e.g. 00186" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pickup Details Box -->
+            <div id="pickupDetailsBox" style="display:none;">
+              <div class="form-group">
+                <label class="form-label" for="pickupTimeSlot">Preferred Collection Time *</label>
+                <select id="pickupTimeSlot" class="form-select">
+                  <option value="asap">As soon as prepared (Approx. 25–35 mins)</option>
+                  <option value="12:30">12:30 PM (Lunch)</option>
+                  <option value="13:30">1:30 PM (Lunch)</option>
+                  <option value="19:30">7:30 PM (Dinner)</option>
+                  <option value="20:30">8:30 PM (Dinner)</option>
+                  <option value="21:30">9:30 PM (Dinner)</option>
+                </select>
+              </div>
+              <p style="font-size:0.85rem; color:#C49A45; line-height:1.6;">
+                Collection at Zee Eatery Concierge, Italy. Please present your unique order reference upon arrival.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Customer Contact -->
+          <div class="checkout-card">
+            <h2 class="checkout-sec-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              2. Contact Information
+            </h2>
+            <div class="form-group">
+              <label class="form-label" for="custFullName">Full Name *</label>
+              <input type="text" id="custFullName" class="form-input" placeholder="Your full name" required>
+            </div>
+            <div class="form-group-row">
+              <div class="form-group">
+                <label class="form-label" for="custEmail">Email Address (for order confirmation) *</label>
+                <input type="email" id="custEmail" class="form-input" placeholder="you@domain.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="custPhone">Phone Number *</label>
+                <input type="tel" id="custPhone" class="form-input" placeholder="09129129572" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="specialInstructions">Special Dietary or Delivery Notes (Optional)</label>
+              <textarea id="specialInstructions" class="form-textarea" rows="2" placeholder="e.g. Please leave with doorman, extra napkins, allergy notice..."></textarea>
+            </div>
+          </div>
+
+          <!-- 3. Payment Method -->
+          <div class="checkout-card">
+            <h2 class="checkout-sec-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              3. Payment Method
+            </h2>
+
+            <label class="payment-option-card selected" id="optCardLabel">
+              <input type="radio" name="paymentMethod" value="card" checked onchange="togglePaymentBox('card')">
+              <div>
+                <strong style="color:#F3EBDD;">Online Card Payment (Stripe / Credit & Debit)</strong>
+                <div style="font-size:0.8rem; color:rgba(243,235,221,0.65);">Secure 256-bit encrypted checkout (Visa, Mastercard, Amex)</div>
+              </div>
+            </label>
+
+            <div class="card-fields-box" id="cardFieldsBox" style="display:block;">
+              <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <input type="text" class="form-input" placeholder="•••• •••• •••• 4242" value="4242 •••• •••• 4242">
+              </div>
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label class="form-label">Expiry</label>
+                  <input type="text" class="form-input" placeholder="MM/YY" value="12/28">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVC / CVV</label>
+                  <input type="text" class="form-input" placeholder="CVC" value="312">
+                </div>
+              </div>
+              <div style="font-size:0.75rem; color:#81C784;">✓ Secure simulated gateway active. No sensitive card data stored.</div>
+            </div>
+
+            <label class="payment-option-card" id="optRestaurantLabel">
+              <input type="radio" name="paymentMethod" value="restaurant" onchange="togglePaymentBox('restaurant')">
+              <div>
+                <strong style="color:#F3EBDD;">Pay Upon Collection at Restaurant</strong>
+                <div style="font-size:0.8rem; color:rgba(243,235,221,0.65);">Settle with cash or card when picking up your gourmet order</div>
+              </div>
+            </label>
+
+            <label class="payment-option-card" id="optCodLabel">
+              <input type="radio" name="paymentMethod" value="cod" onchange="togglePaymentBox('cod')">
+              <div>
+                <strong style="color:#F3EBDD;">Cash on Delivery</strong>
+                <div style="font-size:0.8rem; color:rgba(243,235,221,0.65);">Pay the private courier directly upon delivery</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="order-summary-sidebar">
+          <div class="checkout-card">
+            <h2 class="checkout-sec-title">Order Summary</h2>
+            <div id="checkoutItemsList" style="margin-bottom:1.25rem;"></div>
+
+            <div class="cart-summary-line">
+              <span>Food Subtotal</span>
+              <span id="summarySubtotal">€0.00</span>
+            </div>
+            <div class="cart-summary-line">
+              <span>Delivery Fee</span>
+              <span id="summaryDeliveryFee">€0.00</span>
+            </div>
+            <div class="cart-summary-line">
+              <span>Italian IVA Tax (10%)</span>
+              <span id="summaryTax">€0.00</span>
+            </div>
+            <div class="cart-summary-line total-line">
+              <span>Final Total</span>
+              <span id="summaryTotal">€0.00</span>
+            </div>
+
+            <button type="submit" id="btnSubmitOrder" class="btn-submit-order">
+              Place Dining Order
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <div style="margin-top:1.25rem; font-size:0.75rem; color:rgba(243,235,221,0.55); text-align:center; line-height:1.5;">
+              By completing your order, you agree to Zee Eatery fine-dining terms. Your order is prepared fresh to order in Italy.
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let activeOrderType = 'delivery';
+    let deliveryZones = [];
+    let currentDeliveryFee = 4.50;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Redirect if cart is empty
+      if (ZeeCart.items.length === 0) {
+        window.location.href = 'menu.html';
+        return;
+      }
+
+      // Pre-fill user data if authenticated
+      const user = ZeeAuth.getUser();
+      if (user) {
+        document.getElementById('custFullName').value = user.fullName || '';
+        document.getElementById('custEmail').value = user.email || '';
+        document.getElementById('custPhone').value = user.phone || '';
+
+        if (user.addresses && user.addresses.length) {
+          const addr = user.addresses[0];
+          document.getElementById('streetAddress').value = addr.street || '';
+          document.getElementById('cityInput').value = addr.city || 'Rome';
+          document.getElementById('postalCode').value = addr.postalCode || '';
+        }
+      }
+
+      // Fetch delivery zones & settings
+      try {
+        const res = await fetch('/api/settings');
+        const data = await res.json();
+        if (data.success && data.deliveryZones) {
+          deliveryZones = data.deliveryZones;
+          const select = document.getElementById('deliveryZone');
+          deliveryZones.forEach(z => {
+            const opt = document.createElement('option');
+            opt.value = z.id;
+            opt.textContent = `${z.name} (€${z.deliveryFee.toFixed(2)} — Min. €${z.minOrder.toFixed(2)})`;
+            select.appendChild(opt);
+          });
+          if (deliveryZones.length) {
+            select.value = deliveryZones[0].id;
+            currentDeliveryFee = deliveryZones[0].deliveryFee;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load zones:', e);
+      }
+
+      renderSidebarSummary();
+    });
+
+    window.setOrderType = function(type) {
+      activeOrderType = type;
+      document.getElementById('tabDelivery').classList.toggle('active', type === 'delivery');
+      document.getElementById('tabPickup').classList.toggle('active', type === 'pickup');
+
+      document.getElementById('deliveryDetailsBox').style.display = type === 'delivery' ? 'block' : 'none';
+      document.getElementById('pickupDetailsBox').style.display = type === 'pickup' ? 'block' : 'none';
+
+      document.getElementById('streetAddress').required = (type === 'delivery');
+      document.getElementById('cityInput').required = (type === 'delivery');
+      document.getElementById('postalCode').required = (type === 'delivery');
+      document.getElementById('deliveryZone').required = (type === 'delivery');
+
+      currentDeliveryFee = (type === 'delivery') ? (getSelectedZoneFee() || 4.50) : 0;
+      renderSidebarSummary();
+    };
+
+    window.updateDeliveryZoneCalculation = function() {
+      currentDeliveryFee = getSelectedZoneFee();
+      renderSidebarSummary();
+    };
+
+    function getSelectedZoneFee() {
+      const zId = document.getElementById('deliveryZone').value;
+      const zone = deliveryZones.find(z => z.id === zId);
+      return zone ? zone.deliveryFee : 4.50;
+    }
+
+    window.togglePaymentBox = function(method) {
+      document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('selected'));
+      const activeCard = document.querySelector(`input[name="paymentMethod"][value="${method}"]`).closest('.payment-option-card');
+      if (activeCard) activeCard.classList.add('selected');
+      document.getElementById('cardFieldsBox').style.display = method === 'card' ? 'block' : 'none';
+    };
+
+    function renderSidebarSummary() {
+      const itemsList = document.getElementById('checkoutItemsList');
+      const items = ZeeCart.items;
+
+      let html = '';
+      items.forEach(item => {
+        html += `
+          <div class="summary-item-row">
+            <div>
+              <div class="summary-item-name">${item.name}</div>
+              <div class="summary-item-qty">Qty: ${item.quantity} × €${item.price.toFixed(2)}</div>
+            </div>
+            <div style="font-weight:600; color:#D6B878;">€${(item.price * item.quantity).toFixed(2)}</div>
+          </div>
+        `;
+      });
+      itemsList.innerHTML = html;
+
+      const subtotal = ZeeCart.getSubtotal();
+      const tax = subtotal * 0.10;
+      const fee = (activeOrderType === 'delivery') ? currentDeliveryFee : 0;
+      const total = subtotal + fee + tax;
+
+      document.getElementById('summarySubtotal').textContent = `€${subtotal.toFixed(2)}`;
+      document.getElementById('summaryDeliveryFee').textContent = fee > 0 ? `€${fee.toFixed(2)}` : 'FREE';
+      document.getElementById('summaryTax').textContent = `€${tax.toFixed(2)}`;
+      document.getElementById('summaryTotal').textContent = `€${total.toFixed(2)}`;
+    }
+
+    window.handleCheckoutSubmit = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitOrder');
+      btn.disabled = true;
+      btn.textContent = 'Processing Order...';
+
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const payload = {
+        customerName: document.getElementById('custFullName').value,
+        customerEmail: document.getElementById('custEmail').value,
+        customerPhone: document.getElementById('custPhone').value,
+        orderType: activeOrderType,
+        deliveryZoneId: activeOrderType === 'delivery' ? document.getElementById('deliveryZone').value : null,
+        deliveryAddress: activeOrderType === 'delivery' ? {
+          street: document.getElementById('streetAddress').value,
+          suite: document.getElementById('apartmentSuite').value,
+          city: document.getElementById('cityInput').value,
+          postalCode: document.getElementById('postalCode').value,
+          country: 'Italy'
+        } : null,
+        pickupTime: activeOrderType === 'pickup' ? document.getElementById('pickupTimeSlot').value : '',
+        paymentMethod: paymentMethod,
+        paymentStatus: (paymentMethod === 'card') ? 'paid' : 'pending',
+        specialInstructions: document.getElementById('specialInstructions').value,
+        items: ZeeCart.items.map(i => ({ id: i.id, quantity: i.quantity, options: i.options }))
+      };
+
+      try {
+        const token = ZeeAuth.getToken();
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          alert('Order error: ' + (data.error || 'Failed to place order.'));
+          btn.disabled = false;
+          btn.textContent = 'Place Dining Order';
+          return;
+        }
+
+        // Clear cart and redirect to order tracking
+        ZeeCart.clear();
+        window.location.href = `track.html?ref=${encodeURIComponent(data.order.reference)}`;
+
+      } catch (err) {
+        alert('Failed to connect to restaurant server: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = 'Place Dining Order';
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "name": "Zee Eatery — Italian & International Fine Dining",
+  "short_name": "Zee Eatery",
+  "description": "Experience luxury Italian and international gastronomy in Italy. Order gourmet takeaway and delivery, and reserve exclusive tables.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100A07",
+  "theme_color": "#100A07",
+  "categories": ["food", "lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Our Menu / Order Food",
+      "short_name": "Order",
+      "description": "Browse signature Italian & international dishes and order online",
+      "url": "/menu.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Reserve a Table",
+      "short_name": "Reserve",
+      "description": "Book a salon or candlelit table at Zee Eatery",
+      "url": "/reservation.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Track My Order",
+      "short_name": "Track",
+      "description": "View live preparation and delivery status",
+      "url": "/track.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

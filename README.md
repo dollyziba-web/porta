@@ -1,97 +1,173 @@
-# ZEE EATERY — Luxury Italian & International Fine Dining Website
+# ZEE EATERY — Full-Stack Restaurant Web Application & PWA
 
-An editorial, cinematic, five-page fine-dining restaurant website for **Zee Eatery**, located in **Italy**.
-
----
-
-## Brand Identity & Direction
-- **Brand Name**: ZEE EATERY
-- **Category**: Italian & International Fine Dining
-- **Location**: Italy
-- **Brand Aesthetic**: Warm, Luxurious, Sophisticated, Contemporary, Timeless, Editorial
-
-### Color System
-- **Deep Espresso Black**: `#100A07`
-- **Rich Dark Brown**: `#24130C`
-- **Chocolate Brown**: `#3A2115`
-- **Antique Gold**: `#C49A45`
-- **Muted Champagne Gold**: `#D6B878`
-- **Warm Ivory**: `#F3EBDD`
-
-### Typography System
-- **Headings**: `Cormorant Garamond` (Google Fonts, editorial serif)
-- **Body & Navigation**: `Montserrat` & `Manrope` (clean modern sans-serif)
+**Zee Eatery** is a production-ready, full-stack luxury restaurant web application and installable Progressive Web App (PWA) set in **Italy**. It blends the timeless elegance of Italian fine dining with a modern digital restaurant platform, featuring an online food ordering system, table reservation engine, customer authentication & account dashboard, and a protected restaurant administration suite.
 
 ---
 
-## The Five Developed Pages
-1. **Home (`index.html`)**:
-   - **Hero Section**: Reproduces the exact reference design specification. A single, full-width cinematic hero background image featuring the supplied dining scene with the woman and candlelit table on the right, integrated naturally into the background without any card or frame. Left-aligned headline, eyebrow, supporting text, and CTAs with a dark gradient overlay ensuring readability. All letter-level rising and subtle continuous floating animations are preserved.
-   - **Introduction**: "An Italian Soul. A World of Flavours." with interior dining photography and story link.
-   - **Signature Dishes**: Displays **strictly two** featured culinary items (Grilled Chicken Steak & Chicken Alfredo Pasta) with descriptions. **No prices, no cart.**
-   - **The Dining Experience**: Sommelier wine service featurette.
-   - **Exceptional Dining Services**: Curated 2-card luxury grid (Fine Dining & Private Dining) maintaining visual balance and alignment.
-   - **Gallery Preview**: Displays **strictly two** preview photographs (Pan-Seared Sea Bass & Alfresco Terrace).
-   - **Testimonials**: Warm Ivory contrast section with authentic guest reflection placeholders.
-   - **Reservation CTA & Footer**: "Your Table Awaits."
+## 🌟 Key Application Capabilities
 
-2. **About Us (`about.html`)**:
-   - **Hero**: "Behind the Experience."
-   - **Meet the Owner**: High-resolution, photorealistic AI portrait of the fictional female owner (Elena V.) set within the restaurant, alongside her brand narrative and vision.
-   - **Guiding Principles**: Clean, elegant text-only luxury layout presenting the three core pillars (Our Passion, Our Standards, Our Hospitality) with refined typography and delicate gold accent borders.
-   - **Closing CTA**: Navigation to Our Services.
+1. **Preserved Luxury Identity & 5 Original Public Pages**:
+   - **Home (`index.html`)**: Features the full-viewport cinematic background photograph of the woman dining on the right, left-aligned typography with letter-by-letter rising and continuous floating animations, signature dishes, Sommelier experience, and reservation CTAs.
+   - **About Us (`about.html`)**: The founder's story, brand persona, and core dining principles.
+   - **Our Services (`services.html`)**: Fine Dining, Private Dining, Weddings & Celebrations, Corporate Events, Catering, and Takeaway.
+   - **Gallery (`gallery.html`)**: Interactive category-filtered gallery with a modal lightbox.
+   - **Contact Us (`contact.html`)**: Inquiries, interactive location details, and direct contact.
 
-3. **Our Services (`services.html`)**:
-   - Comprehensive editorial showcase of all 8 restaurant services with unique imagery and alternating layouts:
-     1. Fine Dining
-     2. Private Dining
-     3. Birthday Celebrations
-     4. Weddings and Special Occasions (Timeless Romance): Features an ultra-luxury editorial photograph of an opulent Italian palazzo wedding banquet with lavish white and blush rose floral runners, tall glowing taper candelabras, crystal stemware, and gold-rimmed china.
-     5. Corporate Dining
-     6. Event Hosting
-     7. Catering Services
-     8. Takeaway
-   - Bespoke event planning and private reservation CTAs.
+2. **Complete Online Food Ordering System (`/menu`)**:
+   - 11 Food Categories: Appetizers, Soups, Salads, Main Courses, Biryani and Rice, Seafood, Pizza, Pasta, Desserts, Beverages, Hot Beverages.
+   - 69 curated Italian and international dishes with realistic EUR (€) pricing and high-resolution food photography.
+   - Interactive search, category tabs, and dietary filter tags (Chef's Special, Vegetarian, Halal, Gluten-Free).
+   - Dish detail modal with portion options, sauce choices, preparation requests, allergen information, and live price calculation.
 
-4. **Gallery (`gallery.html`)**:
-   - 29 unique photographs showcasing dishes inspired by the reference menus:
-     - Lasagna, Seafood Pasta, Penne all'Arrabbiata, Margherita & Truffle Pizza, Gnocchi, Beef Steaks, BBQ Chicken, Crispy Chicken, Biryanis, Lamb Chops, Momos, Sandwiches, King Prawns, Butter Garlic Prawns, Seafood Platter, Chocolate Lava Cake, Tiramisù, Cheesecake, Mocktails, Fresh Juices, and Artisanal Coffee.
-   - Interactive working category filters (`All`, `Italian Cuisine`, `Main Courses`, `Pasta & Pizza`, `Seafood`, `Desserts`, `Beverages`, `Dining Atmosphere`).
-   - Interactive Modal Lightbox with Next/Prev controls, keyboard arrows navigation, and image counter.
-   - **Zero prices and zero shopping cart features.**
+3. **Global Luxury Shopping Cart & Drawer (`/cart`)**:
+   - Slide-over drawer accessible from any page via navigation or floating cart button.
+   - Dedicated full-page review at `/cart`.
+   - Real-time quantity adjustments, item removal, and persistent storage across pages.
+   - Client-side subtotal calculation with strict server-side price re-validation.
 
-5. **Contact Us (`contact.html`)**:
-   - Exact contact details:
-     - **Phone**: `09129129572` (clickable `tel:+3909129129572`)
-     - **Email**: `dollyziba@gmail.com` (clickable `mailto:dollyziba@gmail.com`)
-     - **Location**: Italy
-   - Functional General Enquiry Form with real-time validation.
-   - Functional Table Reservation Enquiry Form with guest counts, date, and sitting selections.
-   - Italy destination and private dining location placeholder.
-   - **Persistent Floating WhatsApp Button** with tooltip opening `https://wa.me/3909129129572`.
+4. **Dedicated Checkout System (`/checkout`)**:
+   - **Fulfillment**: Gourmet Delivery vs. Restaurant Collection (Pickup).
+   - **Italian Delivery Zones**: Integrated zone selector (e.g. Centro Storico, North Sector, South Sector, Panoramic Villas) with dynamic minimum order values and delivery fee calculations.
+   - **Pickup**: Operating hours time slot selection.
+   - **Customer Information**: Full name, email, telephone, address, and special preparation requests.
+   - **Payment Architecture**:
+     - Online Card Payment (Stripe simulator / Card credentials handling).
+     - Pay at Restaurant upon collection.
+     - Cash on Delivery (COD).
+
+5. **Real-Time Order Tracking (`/track`)**:
+   - Search by unique order reference (`ZEE-ORD-...`).
+   - Visual progress timeline matching order lifecycle:
+     - **Takeaway**: Received &rarr; Confirmed &rarr; In Kitchen &rarr; Ready for Collection &rarr; Collected.
+     - **Delivery**: Received &rarr; Confirmed &rarr; In Kitchen &rarr; Out for Delivery &rarr; Delivered.
+   - Complete itemized breakdown, payment status, and timestamp history.
+
+6. **Table Reservation System (`/reservation`)**:
+   - Dedicated booking interface with date picker (validated against restaurant opening days), time slot selector, guest count (1 to 30), occasion selection, and dietary/seating preferences.
+   - Generates unique reservation reference (`ZEE-RES-...`).
+   - Integrated with admin approval/management workflow.
+
+7. **Customer Accounts & Dashboard (`/account`)**:
+   - **Overview**: Personal welcome, order metrics, reservation summary.
+   - **My Orders**: Complete order history, live status badges, reorder functionality (re-adds items to cart at current menu prices).
+   - **My Reservations**: Scheduled bookings with self-service cancellation.
+   - **Saved Addresses**: Delivery destinations for 1-click checkout.
+   - **Profile Settings**: Contact details and secure password changes.
+
+8. **Restaurant Administrator Operations Suite (`/admin`)**:
+   - Protected by server-side role-based access control (RBAC).
+   - **Executive Dashboard**: Real database metrics (Total Revenue, Orders count, New/Preparing Orders, Table Reservations, Customer Registrations, Activity Logs).
+   - **Orders Management**: Live search, filtering by status/type/payment, order detail inspector, status updater, internal notes.
+   - **Reservations Management**: Approve, confirm, reschedule, or cancel bookings.
+   - **Menu & Price Management**: Add dishes, edit descriptions, adjust prices in EUR, toggle availability, feature dishes.
+   - **Category Management**: Add, reorder, and activate/deactivate categories.
+   - **Delivery Management**: Configure Italian delivery zones, minimum order amounts, and delivery fees.
+   - **Customer Management**: View registered patrons and their dining history.
+   - **Restaurant Settings**: Manage operating hours, telephone (`09129129572`), email (`dollyziba@gmail.com`), location (`Italy`), tax rates, and delivery/pickup toggles.
+
+9. **Progressive Web App (PWA) & Offline Resilience**:
+   - Web App Manifest (`manifest.json`) with luxury theme colors (`#100A07`), standalone display, and home-screen shortcuts.
+   - Service Worker (`sw.js`) pre-caching the application shell and static assets.
+   - Custom luxury gold monogram icons: 192&times;192, 512&times;512, maskable, apple-touch-icon, and SVG.
+   - Branded offline fallback page (`offline.html`) when network connectivity is lost.
+   - Subtle install banner ("Bring Zee Eatery Closer") for desktop and mobile browsers.
+
+10. **Floating WhatsApp Concierge**:
+    - Persistent floating button on the bottom-right linking directly to `09129129572` (`https://wa.me/3909129129572`) with "Chat with us" tooltip.
 
 ---
 
-## Strict Adherence Check
-- [x] **No prices anywhere** on the website.
-- [x] **No Add to Cart / Shopping Cart / Checkout** functionality.
-- [x] **No image repetition**: Every single image across all five pages is unique.
-- [x] **Supplied Hero Photograph**: Exact image of woman dining used as the visual anchor.
-- [x] **AI-Generated Owner Portrait**: Realistic, professional, used exclusively on About Us.
-- [x] **Visual Variation**: Sections alternate intentionally between deep espresso (`#100A07`), rich brown (`#24130C`), chocolate (`#3A2115`), and warm ivory (`#F3EBDD`).
-- [x] **Floating WhatsApp Button**: Functional with verified international formatting.
+## 🔒 Security & Data Architecture
+
+- **Password Security**: Salted `PBKDF2` password hashing (`crypto.pbkdf2Sync`) with 10,000 iterations and unique per-user cryptographically random salts.
+- **Authentication**: Stateless HMAC-SHA256 JWT tokens.
+- **Data Integrity**: Price snapshots stored at time of order creation in `data/zee_eatery.json` with automatic backup and atomic disk writes (`write-temp -> rename`).
+- **Authorization**: Strict separation between `customer` and `admin` roles.
 
 ---
 
-## How to Run Locally
+## 🛠️ Initial Credentials & Configuration
 
-### Option 1: Native Node.js Server (Zero Dependencies)
+### Administrator Account
+- **URL**: `http://localhost:3005/admin` or `/auth`
+- **Email**: `admin@zeeeatery.it`
+- **Password**: `ZeeAdmin2026!`
+*(Administrators can update this password at any time via the admin portal).*
+
+### Test Customer Account
+- **URL**: `http://localhost:3005/auth`
+- **Email**: `dollyziba@gmail.com`
+- **Password**: `Customer123!`
+
+---
+
+## 🚀 Running the Application
+
+### 1. Start Local Server
 ```bash
-npm start
-# or
 node server.js
 ```
-Open [http://localhost:3000](http://localhost:3000) in your web browser.
+The server will start on port `3005`:
+- Public Website & Ordering: **http://localhost:3005**
+- Menu & Food Ordering: **http://localhost:3005/menu**
+- Table Reservations: **http://localhost:3005/reservation**
+- Customer Dashboard: **http://localhost:3005/account**
+- Restaurant Admin Suite: **http://localhost:3005/admin**
 
-### Option 2: Direct File Viewing
-Double-click `index.html` in Windows Explorer to open directly in any modern browser.
+### 2. Run Verification Test Suite
+```bash
+node scripts/direct-test.js
+```
+Runs the 37-point automated verification suite verifying all routes, database persistence, authentication, order creation, price snapshots, and admin workflows.
+
+---
+
+## 📂 Directory Structure
+
+```
+port/
+├── data/
+│   └── zee_eatery.json         # Persistent JSON database (Profiles, Orders, Dishes, etc.)
+├── server/
+│   ├── auth.js                 # PBKDF2 hashing, JWT signing, reference generator
+│   ├── db.js                   # Database models, CRUD, seeding, atomic file writer
+│   └── api.js                  # REST API handlers (/api/auth, /api/orders, /api/admin, etc.)
+├── css/
+│   ├── luxury-tokens.css       # Core color & spacing design tokens
+│   ├── base.css                # Base styling & typography
+│   ├── components.css          # Buttons, forms, modals, cards
+│   ├── animations.css          # Hero letter-level rise & scroll reveals
+│   ├── pages.css               # Homepage & existing editorial layouts
+│   └── app.css                 # Web App, Drawer, Modal & PWA extensions
+├── js/
+│   ├── main.js                 # Header scroll, mobile drawer, toast engine
+│   ├── hero-anim.js            # Hero letter-by-letter stagger & continuous float
+│   ├── gallery.js              # Gallery category filters & lightbox
+│   ├── forms.js                # Contact form validation
+│   └── app.js                  # Cart engine, Auth state, Modal controller, PWA install
+├── assets/
+│   ├── icons/                  # 192px, 512px, maskable, apple-touch-icon, svg
+│   └── images/                 # Curated Italian fine dining dish & atmosphere photos
+├── scripts/
+│   ├── generate-icons.js       # Pure Node.js PNG icon generator
+│   ├── update-pages-nav.js     # Navigation injector across original 5 pages
+│   └── direct-test.js          # In-process test suite
+├── index.html                  # Preserved Homepage with exact full-screen hero
+├── about.html                  # Preserved About Us page
+├── services.html               # Preserved Our Services page
+├── gallery.html                # Preserved Gallery page
+├── contact.html                # Preserved Contact Us page
+├── menu.html                   # Food Menu & Online Ordering (/menu)
+├── cart.html                   # Dedicated Shopping Cart (/cart)
+├── checkout.html               # Gourmet Checkout & Payment (/checkout)
+├── track.html                  # Real-Time Order Tracking (/track)
+├── reservation.html            # Table Reservation System (/reservation)
+├── auth.html                   # Customer Sign In & Registration (/auth)
+├── account.html                # Customer Dashboard (/account)
+├── admin.html                  # Protected Restaurant Admin Suite (/admin)
+├── offline.html                # PWA Branded Offline Fallback (/offline)
+├── manifest.json               # Web App Manifest
+├── sw.js                       # Service Worker for PWA & Offline Caching
+├── server.js                   # Node.js Full-Stack HTTP Server & Router
+└── package.json
+```
